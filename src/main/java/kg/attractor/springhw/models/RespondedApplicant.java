@@ -9,8 +9,9 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class ContactTypes {
+public class RespondedApplicant {
     private int id;
-    private String type;
-
+    private int resumeId;
+    private int vacancyId;
+    private boolean confirmation;
 }
