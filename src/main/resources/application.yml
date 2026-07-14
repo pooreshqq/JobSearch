@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: SpringHw
+server:
+  port: 6767
