@@ -45,7 +45,7 @@ public class ApplicantController {
     }
 
     @GetMapping("/employers/{id}")
-    public HttpStatus getEmployer(@PathVariable Integer id){
+    public HttpStatus findEmployer(@PathVariable Integer id){
         return HttpStatus.OK;
     }
 }
