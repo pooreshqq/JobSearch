@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Vacancie {
+public class Vacancy {
     private int id;
     private String name;
     private String description;
