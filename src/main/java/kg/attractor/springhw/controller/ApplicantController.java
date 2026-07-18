@@ -2,11 +2,8 @@ package kg.attractor.springhw.controller;
 
 import kg.attractor.springhw.dto.UserDto;
 import kg.attractor.springhw.models.Resume;
-import kg.attractor.springhw.models.User;
-import kg.attractor.springhw.models.Vacancie;
-import lombok.Getter;
+import kg.attractor.springhw.models.Vacancy;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +16,7 @@ import java.util.List;
 @RequestMapping("applicants")
 public class ApplicantController {
     @PostMapping("/resumes")
-    public ResponseEntity<Void> createResume(Resume resume){
+    public ResponseEntity<Void> createResume(@RequestBody Resume resume){
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
@@ -34,12 +31,12 @@ public class ApplicantController {
     }
 
     @GetMapping("/vacancies")
-    public ResponseEntity<List<Vacancie>> findActiveVacancies(){
+    public ResponseEntity<List<Vacancy>> findActiveVacancies(){
         return ResponseEntity.ok(new ArrayList<>());
     }
 
     @GetMapping("/vacancies/category/{id}")
-    public ResponseEntity<List<Vacancie>> findVacanciesFromCategories(@PathVariable Integer id){
+    public ResponseEntity<List<Vacancy>> findVacanciesFromCategory(@PathVariable Integer id){
         return ResponseEntity.ok(new ArrayList<>());
     }
 
