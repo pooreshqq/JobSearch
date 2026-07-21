@@ -1,7 +1,9 @@
 package kg.attractor.springhw.controller;
 
+import kg.attractor.springhw.dto.CreateResumeDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.service.impl.ResumeServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,33 +16,36 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/resumes")
 public class ResumeController {
+    private final ResumeServiceImpl resumeService;
+
     @GetMapping
     public List<ResumeDto> getAllResumes(){
-        return new ArrayList<>();
+        return resumeService.getAllResumes();
     }
 
     @GetMapping("/category/{id}")
-    public List<ResumeDto> gettAllResumesFromCategory(@PathVariable Integer id){
-        return new ArrayList<>();
-    }
-
-    @GetMapping("/{id}/applicants")
-    public List<UserDto> getApplicantsFromResumes(){
-        return new ArrayList<>();
+    public List<ResumeDto> getAllResumesByCategory(@PathVariable Integer id){
+        return resumeService.getAllResumesByCategory(id);
     }
 
     @PostMapping
-    public ResponseEntity<Void> createResume(@RequestBody ResumeDto resumeDto){
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<Void> createResume(@RequestBody CreateResumeDto createResumeDto){
+        resumeService.createResume(createResumeDto);
+
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> editResume(@PathVariable Integer id, @RequestBody ResumeDto resumeDto){
+    public ResponseEntity<Void> editResume(@PathVariable Integer id, @RequestBody CreateResumeDto createResumeDto){
+        resumeService.editResume(id, createResumeDto);
+
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteResume(@PathVariable Integer id){
+        resumeService.deleteResume(id);
+
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 }
