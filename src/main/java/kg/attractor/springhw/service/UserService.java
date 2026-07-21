@@ -3,6 +3,8 @@ package kg.attractor.springhw.service;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.UserDto;
 
+import java.util.List;
+
 public interface UserService {
     UserDto findApplicant(Integer id);
 
@@ -17,4 +19,8 @@ public interface UserService {
     UserDto findEmployer(Integer id);
 
     void register(CreateUserDto createUserDto);
+
+    List<UserDto> findAllApplicants();
+
+    List<UserDto> findAllEmployers();
 }
