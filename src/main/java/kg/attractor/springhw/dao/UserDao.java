@@ -48,4 +48,10 @@ public class UserDao {
         );
     }
 
+    public boolean isUserExists(String email){
+        String sql = "select exists(select email from USERS where EMAIL = ?)";
+
+        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Boolean.class), email);
+    }
+
 }
