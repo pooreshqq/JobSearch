@@ -143,4 +143,4 @@ values ('email'),
 
 insert into contacts_info(type_id, resume_id, info)
 values (1, 1, 'aktandzmbkv@gmail.com'),
-       (4, 2, '@pooreshqqq')
+       (4, 2, '@pooreshqqq');
