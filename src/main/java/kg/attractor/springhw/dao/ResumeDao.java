@@ -16,6 +16,6 @@ public class ResumeDao {
     public List<Resume> findResumesByCategory(Integer id){
         String sql = "select * from RESUMES where CATEGORY_ID = ?";
 
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
+        return jdbcTemplate.query(sql, new ResumeMapper(), id);
     }
 }
