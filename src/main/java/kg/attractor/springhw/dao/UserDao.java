@@ -1,5 +1,7 @@
 package kg.attractor.springhw.dao;
 
+import kg.attractor.springhw.dto.CreateUserDto;
+import kg.attractor.springhw.dto.UserDto;
 import kg.attractor.springhw.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.support.DataAccessUtils;
@@ -48,10 +50,29 @@ public class UserDao {
         );
     }
 
+
     public boolean isUserExists(String email){
         String sql = "select exists(select email from USERS where EMAIL = ?)";
 
         return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Boolean.class), email);
     }
 
+    public User findApplicant(Integer id) {
+        String sql = "select * from USERS where ID = ? and ACCOUNT_TYPE = 'applicant'";
+
+        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
+    }
+
+    public User findEmployer(Integer id) {
+        String sql = "select * from USERS where ID = ? and ACCOUNT_TYPE = 'employer'";
+
+        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
+
+    }
+
+    public void register(CreateUserDto createUserDto) {
+        String sql = "insert into USERS(NAME, SURNAME, AGE, EMAIL, PASSWORD, PHONE_NUMBER, AVATAR, ACCOUNT_TYPE) values(?, ?, ?, ?, ?, ?, ?, ?)";
+
+        jdbcTemplate.update(sql, createUserDto.getName(), createUserDto.getSurname(), createUserDto.getAge(), createUserDto.getEmail(), createUserDto.getPassword(), createUserDto.getPhoneNumber(), createUserDto.getAvatar(), createUserDto.getAccountType());
+    }
 }

@@ -1,5 +1,6 @@
 package kg.attractor.springhw.dao;
 
+import kg.attractor.springhw.dto.CreateVacancyDto;
 import kg.attractor.springhw.model.User;
 import kg.attractor.springhw.model.Vacancy;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,12 @@ public class VacancyDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
     }
 
+    public List<Vacancy> findActiveVacancies(){
+        String sql = "select * from VACANCIES where IS_ACTIVE = true";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class));
+    }
+
     public List<Vacancy> findAllVacancies(){
         String sql = "select * from VACANCIES";
 
@@ -36,5 +43,28 @@ public class VacancyDao {
         String sql = "select * from USERS where ID in (select APPLICANT_ID from RESUMES where ID in (select RESUME_ID from RESPONDED_APPLICANTS where VACANCY_ID = ?))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id);
+    }
+
+    public void apply(Integer vacancyId, Integer resumeId) {
+        String sql = "insert into RESPONDED_APPLICANTS(RESUME_ID, VACANCY_ID) values (?, ?)";
+
+        jdbcTemplate.update(sql, resumeId, vacancyId);
+    }
+
+    public void createVacancy(CreateVacancyDto createVacancyDto) {
+        String sql = "insert into VACANCIES(NAME, DESCRIPTION, CATEGORY_ID, SALARY, EXP_FROM, EXP_TO, IS_ACTIVE, AUTHOR_ID, CREATED_DATE, UPDATE_TIME) values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        jdbcTemplate.update(sql, createVacancyDto.getName(), createVacancyDto.getDescription(), createVacancyDto.getCategoryId(), createVacancyDto.getSalary(), createVacancyDto.getExpFrom(), createVacancyDto.getExpTo(), createVacancyDto.isActive(), createVacancyDto.getAuthorId(), createVacancyDto.getCreatedDate(), createVacancyDto.getUpdateTime());
+    }
+
+    public void editVacancy(Integer id, CreateVacancyDto createVacancyDto) {
+        String sql = "update VACANCIES set NAME = ?, DESCRIPTION = ?, CATEGORY_ID = ?, SALARY = ?, EXP_FROM = ?, EXP_TO = ?, IS_ACTIVE = ?, AUTHOR_ID = ?, CREATED_DATE = ?, UPDATE_TIME = ? where ID = ?";
+
+        jdbcTemplate.update(sql, createVacancyDto.getName(), createVacancyDto.getDescription(), createVacancyDto.getCategoryId(), createVacancyDto.getSalary(), createVacancyDto.getExpFrom(), createVacancyDto.getExpTo(), createVacancyDto.isActive(), createVacancyDto.getAuthorId(), createVacancyDto.getCreatedDate(), createVacancyDto.getUpdateTime(), id);
+    }
+
+    public void deleteVacancy(Integer id) {
+        String sql = "delete from VACANCIES where ID = ?";
+        jdbcTemplate.update(sql, id);
     }
 }
