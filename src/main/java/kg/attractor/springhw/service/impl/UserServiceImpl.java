@@ -104,4 +104,38 @@ public class UserServiceImpl implements UserService {
     public void register(CreateUserDto createUserDto) {
         userDao.register(createUserDto);
     }
+
+    @Override
+    public List<UserDto> findAllApplicants() {
+        var applicants = userDao.getAllApplicants();
+
+        return applicants.stream()
+                .map(e -> UserDto.builder()
+                        .id(e.getId())
+                        .name(e.getName())
+                        .surname(e.getSurname())
+                        .age(e.getAge())
+                        .email(e.getEmail())
+                        .password(e.getPassword())
+                        .phoneNumber(e.getPhoneNumber())
+                        .avatar(e.getAvatar())
+                        .accountType(e.getAccountType()).build()).toList();
+    }
+
+    @Override
+    public List<UserDto> findAllEmployers() {
+        var employers = userDao.getAllEmployers();
+
+        return employers.stream()
+                .map(e -> UserDto.builder()
+                        .id(e.getId())
+                        .name(e.getName())
+                        .surname(e.getSurname())
+                        .age(e.getAge())
+                        .email(e.getEmail())
+                        .password(e.getPassword())
+                        .phoneNumber(e.getPhoneNumber())
+                        .avatar(e.getAvatar())
+                        .accountType(e.getAccountType()).build()).toList();
+    }
 }
