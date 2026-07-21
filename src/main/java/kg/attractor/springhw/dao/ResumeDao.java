@@ -1,5 +1,6 @@
 package kg.attractor.springhw.dao;
 
+import kg.attractor.springhw.dao.mappers.ResumeMapper;
 import kg.attractor.springhw.model.Resume;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
