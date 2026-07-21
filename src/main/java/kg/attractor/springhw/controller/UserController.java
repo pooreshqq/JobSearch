@@ -32,4 +32,14 @@ public class UserController {
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
+
+    @GetMapping("/applicants")
+    public List<UserDto> findAllApplicants(){
+        return userService.findAllApplicants();
+    }
+
+    @GetMapping("/employers")
+    public List<UserDto> findAllEmployers(){
+        return userService.findAllEmployers();
+    }
 }
