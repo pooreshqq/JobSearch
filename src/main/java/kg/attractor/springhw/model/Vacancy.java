@@ -1,4 +1,5 @@
-package kg.attractor.springhw.models;
+package kg.attractor.springhw.model;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,15 +10,18 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
-public class Resume {
+@NoArgsConstructor
+public class Vacancy {
     private int id;
-    private int applicantId;
     private String name;
+    private String description;
     private int categoryId;
     private double salary;
+    private int expFrom;
+    private int expTo;
     private boolean isActive;
+    private int authorId;
     private LocalDateTime createdDate;
     private LocalDateTime updateTime;
 

@@ -1,4 +1,4 @@
-package kg.attractor.springhw.models;
+package kg.attractor.springhw.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,10 +7,12 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
-public class ContactType {
+@NoArgsConstructor
+public class ContactInfo {
     private int id;
-    private String type;
+    private int typeId;
+    private int resumeId;
+    private String value;
 
 }
