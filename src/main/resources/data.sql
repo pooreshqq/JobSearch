@@ -116,8 +116,8 @@ insert into resumes(applicant_id, name, category_id, salary) values (
 1, 'Aktan', 1, 50000), (1, 'Aktan', 2, 120000);
 
 insert into vacancies(name, description, category_id, salary, exp_from, exp_to, author_id)
-values ('Бэкенд программист', 'Java, Spring, PostgreSQL', 1, 55000, '2026-07-14', '2026-07-28', 2),
-('Дизайнер сайтов', 'React.js', 2, 120000, '2026-07-07', '2026-08-31', 2);
+values ('Бэкенд программист', 'Java, Spring, PostgreSQL', 1, 55000, 1, 3, 2),
+('Дизайнер сайтов', 'React.js', 2, 120000, 3, 5, 2);
 
 insert into responded_applicants(resume_id, vacancy_id, confirmation)
 values(1, 1, true),
