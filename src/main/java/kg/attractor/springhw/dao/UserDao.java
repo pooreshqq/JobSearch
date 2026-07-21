@@ -75,4 +75,15 @@ public class UserDao {
 
         jdbcTemplate.update(sql, createUserDto.getName(), createUserDto.getSurname(), createUserDto.getAge(), createUserDto.getEmail(), createUserDto.getPassword(), createUserDto.getPhoneNumber(), createUserDto.getAvatar(), createUserDto.getAccountType());
     }
+
+    public List<User> getAllApplicants() {
+        String sql = "select * from USERS where ACCOUNT_TYPE = 'applicant'";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
+    }
+
+    public List<User> getAllEmployers() {
+        String sql = "select * from USERS where ACCOUNT_TYPE = 'employer'";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
+    }
 }

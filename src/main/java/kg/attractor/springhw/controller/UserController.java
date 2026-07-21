@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -31,5 +33,15 @@ public class UserController {
         userService.register(createUserDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @GetMapping("/applicants")
+    public List<UserDto> findAllApplicants(){
+        return userService.findAllApplicants();
+    }
+
+    @GetMapping("/employers")
+    public List<UserDto> findAllEmployers(){
+        return userService.findAllEmployers();
     }
 }

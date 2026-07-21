@@ -35,8 +35,8 @@ public class ResumeDao {
     }
 
     public void createResume(CreateResumeDto createResumeDto) {
-        String sql = "insert into RESUMES(APPLICANT_ID, NAME, CATEGORY_ID, SALARY, CREATED_DATE, UPDATE_TIME) values(?, ?, ?, ?, ?, ?, ?)";
-        jdbcTemplate.update(sql,createResumeDto.getApplicantId(), createResumeDto.getName(), createResumeDto.getCategoryId(), createResumeDto.getSalary(), createResumeDto.isActive(), createResumeDto.getCreatedDate(), createResumeDto.getUpdateTime());
+        String sql = "insert into RESUMES(APPLICANT_ID, NAME, CATEGORY_ID, SALARY, CREATED_DATE, UPDATE_TIME) values(?, ?, ?, ?, ?, ?)";
+        jdbcTemplate.update(sql,createResumeDto.getApplicantId(), createResumeDto.getName(), createResumeDto.getCategoryId(), createResumeDto.getSalary(), createResumeDto.getCreatedDate(), createResumeDto.getUpdateTime());
     }
 
     public void editResume(Integer id, CreateResumeDto createResumeDto) {

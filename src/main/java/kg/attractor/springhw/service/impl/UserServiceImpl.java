@@ -8,6 +8,8 @@ import kg.attractor.springhw.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -103,5 +105,39 @@ public class UserServiceImpl implements UserService {
     @Override
     public void register(CreateUserDto createUserDto) {
         userDao.register(createUserDto);
+    }
+
+    @Override
+    public List<UserDto> findAllApplicants() {
+        var applicants = userDao.getAllApplicants();
+
+        return applicants.stream()
+                .map(e -> UserDto.builder()
+                        .id(e.getId())
+                        .name(e.getName())
+                        .surname(e.getSurname())
+                        .age(e.getAge())
+                        .email(e.getEmail())
+                        .password(e.getPassword())
+                        .phoneNumber(e.getPhoneNumber())
+                        .avatar(e.getAvatar())
+                        .accountType(e.getAccountType()).build()).toList();
+    }
+
+    @Override
+    public List<UserDto> findAllEmployers() {
+        var employers = userDao.getAllEmployers();
+
+        return employers.stream()
+                .map(e -> UserDto.builder()
+                        .id(e.getId())
+                        .name(e.getName())
+                        .surname(e.getSurname())
+                        .age(e.getAge())
+                        .email(e.getEmail())
+                        .password(e.getPassword())
+                        .phoneNumber(e.getPhoneNumber())
+                        .avatar(e.getAvatar())
+                        .accountType(e.getAccountType()).build()).toList();
     }
 }
