@@ -1,23 +1,19 @@
-package kg.attractor.springhw.models;
+package kg.attractor.springhw.dto;
 
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class User {
-    private int id;
+@Builder
+public class CreateUserDto {
     private String name;
     private String surname;
     private int age;
     private String email;
-    private String password;
     private String phoneNumber;
     private String avatar;
     private String accountType;
+    private String password;
 }

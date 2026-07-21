@@ -1,4 +1,4 @@
-package kg.attractor.springhw.models;
+package kg.attractor.springhw.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
