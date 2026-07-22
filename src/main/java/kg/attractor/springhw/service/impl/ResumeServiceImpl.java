@@ -5,6 +5,7 @@ import kg.attractor.springhw.dao.UserDao;
 import kg.attractor.springhw.dto.CreateResumeDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.service.ResumeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,23 +16,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ResumeServiceImpl implements ResumeService {
     private final ResumeDao resumeDao;
-    private final UserDao userDao;
 
     @Override
     public List<ResumeDto> getAllResumes() {
         var resumes = resumeDao.findAllResumes();
 
-        return resumes.stream().map(e -> (
-                ResumeDto.builder()
-                        .id(e.getId())
-                        .applicantId(e.getApplicantId())
-                        .name(e.getName())
-                        .categoryId(e.getCategoryId())
-                        .salary(e.getSalary())
-                        .isActive(e.isActive())
-                        .createdDate(e.getCreatedDate())
-                        .updateTime(e.getUpdateTime())
-                ).build())
+        return resumes.stream()
+                .map(this::resumeMapper)
                 .toList();
     }
 
@@ -39,17 +30,8 @@ public class ResumeServiceImpl implements ResumeService {
     public List<ResumeDto> getAllResumesByCategory(Integer id) {
         var resumes = resumeDao.findResumesByCategory(id);
 
-        return resumes.stream().map(e -> (
-                        ResumeDto.builder()
-                                .id(e.getId())
-                                .applicantId(e.getApplicantId())
-                                .name(e.getName())
-                                .categoryId(e.getCategoryId())
-                                .salary(e.getSalary())
-                                .isActive(e.isActive())
-                                .createdDate(e.getCreatedDate())
-                                .updateTime(e.getUpdateTime())
-                ).build())
+        return resumes.stream()
+                .map(this::resumeMapper)
                 .toList();
     }
 
@@ -66,5 +48,18 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public void deleteResume(Integer id) {
         resumeDao.deleteResume(id);
+    }
+
+    private ResumeDto resumeMapper(Resume resume){
+        return ResumeDto.builder()
+                .id(resume.getId())
+                .applicantId(resume.getApplicantId())
+                .name(resume.getName())
+                .categoryId(resume.getCategoryId())
+                .salary(resume.getSalary())
+                .isActive(resume.isActive())
+                .createdDate(resume.getCreatedDate())
+                .updateTime(resume.getUpdateTime())
+                .build();
     }
 }

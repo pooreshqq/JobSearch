@@ -21,21 +21,7 @@ public class VacancyServiceImpl implements VacancyService {
     public List<VacancyDto> findActiveVacancies() {
         var vacancies = vacancyDao.findActiveVacancies();
         return vacancies.stream()
-                .map(e -> (
-                        VacancyDto.builder()
-                                .id(e.getId())
-                                .name(e.getName())
-                                .description(e.getDescription())
-                                .categoryId(e.getCategoryId())
-                                .salary(e.getSalary())
-                                .expFrom(e.getExpFrom())
-                                .expTo(e.getExpTo())
-                                .isActive(e.isActive())
-                                .authorId(e.getAuthorId())
-                                .createdDate(e.getCreatedDate())
-                                .updateTime(e.getUpdateTime())
-                                .build()
-                        ))
+                .map(this::vacancyMapper)
                 .toList();
     }
 
@@ -43,21 +29,7 @@ public class VacancyServiceImpl implements VacancyService {
     public List<VacancyDto> findVacanciesByCategory(Integer id) {
         var vacancies = vacancyDao.findVacanciesByCategory(id);
         return vacancies.stream()
-                .map(e -> (
-                        VacancyDto.builder()
-                                .id(e.getId())
-                                .name(e.getName())
-                                .description(e.getDescription())
-                                .categoryId(e.getCategoryId())
-                                .salary(e.getSalary())
-                                .expFrom(e.getExpFrom())
-                                .expTo(e.getExpTo())
-                                .isActive(e.isActive())
-                                .authorId(e.getAuthorId())
-                                .createdDate(e.getCreatedDate())
-                                .updateTime(e.getUpdateTime())
-                                .build()
-                ))
+                .map(this::vacancyMapper)
                 .toList();
     }
 
@@ -84,5 +56,21 @@ public class VacancyServiceImpl implements VacancyService {
     @Override
     public void deleteVacancy(Integer id) {
         vacancyDao.deleteVacancy(id);
+    }
+
+    private VacancyDto vacancyMapper(Vacancy vacancy){
+        return VacancyDto.builder()
+                .id(vacancy.getId())
+                .name(vacancy.getName())
+                .description(vacancy.getDescription())
+                .categoryId(vacancy.getCategoryId())
+                .salary(vacancy.getSalary())
+                .expFrom(vacancy.getExpFrom())
+                .expTo(vacancy.getExpTo())
+                .isActive(vacancy.isActive())
+                .authorId(vacancy.getAuthorId())
+                .createdDate(vacancy.getCreatedDate())
+                .updateTime(vacancy.getUpdateTime())
+                .build();
     }
 }
