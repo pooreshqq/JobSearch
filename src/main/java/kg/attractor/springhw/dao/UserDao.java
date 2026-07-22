@@ -18,8 +18,7 @@ public class UserDao {
     private final JdbcTemplate jdbcTemplate;
 
     public Optional<User> findUserByName(String name){
-        String sql = "select * from USERS "
-                + "where NAME = ?";
+        String sql = "select * from USERS where NAME = ?";
 
         return Optional.ofNullable(
                 DataAccessUtils.singleResult(
@@ -84,6 +83,12 @@ public class UserDao {
 
     public List<User> getAllEmployers() {
         String sql = "select * from USERS where ACCOUNT_TYPE = 'employer'";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
+    }
+
+    public List<User> findAllUsers() {
+        String sql = "select * from USERS";
+
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 }

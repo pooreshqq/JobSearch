@@ -44,4 +44,9 @@ public class UserController {
     public List<UserDto> findAllEmployers(){
         return userService.findAllEmployers();
     }
+
+    @GetMapping
+    public List<UserDto> findAllUsers(){
+        return userService.findAllUsers();
+    }
 }

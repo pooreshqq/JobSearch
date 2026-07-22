@@ -23,4 +23,6 @@ public interface UserService {
     List<UserDto> findAllApplicants();
 
     List<UserDto> findAllEmployers();
+
+    List<UserDto> findAllUsers();
 }
