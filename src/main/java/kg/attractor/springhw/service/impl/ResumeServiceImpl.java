@@ -16,7 +16,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ResumeServiceImpl implements ResumeService {
     private final ResumeDao resumeDao;
-    private final UserDao userDao;
 
     @Override
     public List<ResumeDto> getAllResumes() {
