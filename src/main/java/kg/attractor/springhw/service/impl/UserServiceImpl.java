@@ -18,23 +18,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto findUserByName(String name){
-        var user = userDao.findUserByName(name).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByName(name).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findUserByPhoneNumber(String phoneNumber){
-        var user = userDao.findUserByPhoneNumber(phoneNumber).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByPhoneNumber(phoneNumber).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findUserByEmail(String email){
-        var user = userDao.findUserByEmail(email).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByEmail(email).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
@@ -44,16 +38,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto findApplicant(Integer id) {
-        var user = userDao.findApplicant(id);
-
-        return userMapper(user);
+        return userMapper(userDao.findApplicant(id));
     }
 
     @Override
     public UserDto findEmployer(Integer id) {
-        var user = userDao.findEmployer(id);
-
-        return userMapper(user);
+        return userMapper(userDao.findEmployer(id));
     }
 
     @Override
@@ -63,26 +53,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> findAllApplicants() {
-        var applicants = userDao.getAllApplicants();
-
-        return applicants.stream()
+        return userDao.getAllApplicants()
+                .stream()
                 .map(this::userMapper)
                 .toList();
     }
 
     @Override
     public List<UserDto> findAllEmployers() {
-        var employers = userDao.getAllEmployers();
-
-        return employers.stream()
-                .map(this::userMapper).toList();
+        return userDao.getAllEmployers()
+                .stream()
+                .map(this::userMapper)
+                .toList();
     }
 
     @Override
     public List<UserDto> findAllUsers() {
-        var users = userDao.findAllUsers();
-
-        return users.stream()
+        return userDao.findAllUsers()
+                .stream()
                 .map(this::userMapper)
                 .toList();
     }

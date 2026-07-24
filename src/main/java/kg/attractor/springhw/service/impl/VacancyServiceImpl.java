@@ -19,16 +19,14 @@ public class VacancyServiceImpl implements VacancyService {
 
     @Override
     public List<VacancyDto> findActiveVacancies() {
-        var vacancies = vacancyDao.findActiveVacancies();
-        return vacancies.stream()
+        return vacancyDao.findActiveVacancies().stream()
                 .map(this::vacancyMapper)
                 .toList();
     }
 
     @Override
     public List<VacancyDto> findVacanciesByCategory(Integer id) {
-        var vacancies = vacancyDao.findVacanciesByCategory(id);
-        return vacancies.stream()
+        return vacancyDao.findVacanciesByCategory(id).stream()
                 .map(this::vacancyMapper)
                 .toList();
     }

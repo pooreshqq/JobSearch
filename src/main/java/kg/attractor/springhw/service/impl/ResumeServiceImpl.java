@@ -19,18 +19,16 @@ public class ResumeServiceImpl implements ResumeService {
 
     @Override
     public List<ResumeDto> getAllResumes() {
-        var resumes = resumeDao.findAllResumes();
-
-        return resumes.stream()
+        return resumeDao.findAllResumes()
+                .stream()
                 .map(this::resumeMapper)
                 .toList();
     }
 
     @Override
     public List<ResumeDto> getAllResumesByCategory(Integer id) {
-        var resumes = resumeDao.findResumesByCategory(id);
-
-        return resumes.stream()
+        return resumeDao.findResumesByCategory(id)
+                .stream()
                 .map(this::resumeMapper)
                 .toList();
     }
