@@ -47,7 +47,7 @@ public class UserController {
         return userService.findApplicantsResumes(id);
     }
 
-    @GetMapping("/applicant/{id}/applied_vacancies")
+    @GetMapping("/applicants/{id}/applied_vacancies")
     public List<VacancyDto> findApplicantsAppliedVacancies(@PathVariable Integer id){
         return userService.findApplicantsAppliedVacancies(id);
     }
