@@ -17,7 +17,7 @@ public interface UserService {
 
     UserDto findUserByEmail(String email);
 
-    boolean isUserExists(String email);
+    Boolean isUserExists(String email);
 
     UserDto findEmployer(Integer id);
 
