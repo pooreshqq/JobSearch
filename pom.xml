@@ -58,8 +58,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-liquibase</artifactId>
-            <version>4.1.0</version>
-            <scope>compile</scope>
         </dependency>
 
         <dependency>
