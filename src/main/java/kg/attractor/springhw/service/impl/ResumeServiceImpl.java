@@ -55,7 +55,7 @@ public class ResumeServiceImpl implements ResumeService {
                 .name(resume.getName())
                 .categoryId(resume.getCategoryId())
                 .salary(resume.getSalary())
-                .isActive(resume.isActive())
+                .isActive(resume.getIsActive())
                 .createdDate(resume.getCreatedDate())
                 .updateTime(resume.getUpdateTime())
                 .build();

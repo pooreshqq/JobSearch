@@ -65,7 +65,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .salary(vacancy.getSalary())
                 .expFrom(vacancy.getExpFrom())
                 .expTo(vacancy.getExpTo())
-                .isActive(vacancy.isActive())
+                .isActive(vacancy.getIsActive())
                 .authorId(vacancy.getAuthorId())
                 .createdDate(vacancy.getCreatedDate())
                 .updateTime(vacancy.getUpdateTime())
