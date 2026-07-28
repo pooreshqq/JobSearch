@@ -8,10 +8,10 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class UserDto {
-    private int id;
+    private Integer id;
     private String name;
     private String surname;
-    private int age;
+    private Integer age;
     private String email;
     private String phoneNumber;
     private String avatar;

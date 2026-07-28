@@ -10,15 +10,15 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class VacancyDto {
-    private int id;
+    private Integer id;
     private String name;
     private String description;
-    private int categoryId;
-    private double salary;
-    private int expFrom;
-    private int expTo;
-    private boolean isActive;
-    private int authorId;
+    private Integer categoryId;
+    private Double salary;
+    private Integer expFrom;
+    private Integer expTo;
+    private Boolean isActive;
+    private Integer authorId;
     private LocalDateTime createdDate;
     private LocalDateTime updateTime;
 }
