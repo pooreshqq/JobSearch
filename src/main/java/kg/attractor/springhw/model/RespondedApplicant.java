@@ -10,8 +10,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RespondedApplicant {
-    private int id;
-    private int resumeId;
-    private int vacancyId;
-    private boolean confirmation;
+    private Integer id;
+    private Integer resumeId;
+    private Integer vacancyId;
+    private Boolean confirmation;
 }

@@ -106,34 +106,37 @@ create table if not exists messages (
     foreign key (responded_applicants) references responded_applicants(id)
 );
 
-insert into categories(name) values ('Программист'), ('Дизайнер');
+insert into categories(name)
+values ('Программист'),
+       ('Дизайнер');
 
 insert into users(name, surname, age, email, password, phone_number, avatar, account_type) values
 ('Aktan', 'Dzhumabekov', 20, 'aktandzmbkv@mail.ru', '123qwerty', '+996555996447', null, 'applicant'),
 ('Dastan', 'Dzhumabekov', 20, 'dstnzmbkv@gmail.com', '123password', '+996709066967', null, 'employer');
 
-insert into resumes(applicant_id, name, category_id, salary) values (
-1, 'Aktan', 1, 50000), (1, 'Aktan', 2, 120000);
+insert into resumes(applicant_id, name, category_id, salary)
+values (select ID from USERS where name = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant', 'Senior Java Backend Developer', select ID from CATEGORIES where NAME = 'Программист', 50000),
+       (select ID from USERS where name = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant', 'Junior Frontend Designer', select ID from CATEGORIES where NAME = 'Дизайнер', 120000);
 
 insert into vacancies(name, description, category_id, salary, exp_from, exp_to, author_id)
-values ('Бэкенд программист', 'Java, Spring, PostgreSQL', 1, 55000, 1, 3, 2),
-('Дизайнер сайтов', 'React.js', 2, 120000, 3, 5, 2);
+values ('Бэкенд программист', 'Java, Spring, PostgreSQL', select ID from CATEGORIES where NAME = 'Программист', 55000, 1, 3, select ID from USERS where NAME = 'Dastan' and ACCOUNT_TYPE = 'employer'),
+       ('Дизайнер сайтов', 'HTML, CSS, JavaScript, React.js', select ID from CATEGORIES where NAME = 'Дизайнер', 120000, 3, 5, select ID from USERS where NAME = 'Dastan' and ACCOUNT_TYPE = 'employer');
 
 insert into responded_applicants(resume_id, vacancy_id, confirmation)
-values(1, 1, true),
-      (2, 2, false);
+values(select ID from RESUMES where APPLICANT_ID = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant') and NAME = 'Senior Java Backend Developer', select ID from VACANCIES where NAME = 'Бэкенд программист' and author_id = (select ID from USERS where NAME = 'Dastan' and ACCOUNT_TYPE = 'employer'), true),
+      (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant') and NAME = 'Junior Frontend Designer', select ID from VACANCIES where NAME = 'Дизайнер сайтов' and author_id = (select ID from USERS where NAME = 'Dastan' and ACCOUNT_TYPE = 'employer'), false);
 
 insert into education_info(resume_id, institution, program, start_date, end_date, degree)
-values(1, 'KSTU', 'Computer Science', '2024-09-01', '2028-05-25', 'major'),
-      (2, 'KSTU', 'Компьютерная графика и дизайн', '2024-09-01', '2024-05-25', 'minor');
+values(select ID from RESUMES where name = 'Senior Java Backend Developer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), 'KSTU', 'Computer Science', '2024-09-01', '2028-05-25', 'major'),
+      (select ID from RESUMES where name = 'Junior Frontend Designer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), 'KSTU', 'Компьютерная графика и дизайн', '2024-09-01', '2024-05-25', 'minor');
 
 insert into work_experience_info(resume_id, years, company_name, position, responsibilities)
-values (1, 1, 'Pony Express', 'Data Engineer', 'Ein Cola trinken' ),
-       (2, 2, 'УВК ШГ70', 'Informatics teacher', 'Обслуживание учебных ПК, таскать тяжести, сидеть на работе и протирать штаны');
+values (select ID from RESUMES where name = 'Senior Java Backend Developer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), 1, 'Pony Express', 'Data Engineer', 'Ein Cola trinken' ),
+       (select ID from RESUMES where name = 'Junior Frontend Designer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), 2, 'УВК ШГ70', 'Informatics teacher', 'Обслуживание учебных ПК, таскать тяжести, сидеть на работе и протирать штаны');
 
 insert into messages(responded_applicants, content)
-values (1, 'Я очень вам подхожу'),
-       (2, 'Я вам не подхожу, но зп у вас классная');
+values (select ID from RESPONDED_APPLICANTS where RESUME_ID = (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant') and NAME = 'Senior Java Backend Developer') and VACANCY_ID = (select ID from VACANCIES where NAME = 'Бэкенд программист' and author_id = (select ID from USERS where NAME = 'Dastan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'employer')), 'Вы нам подходите'),
+       (select ID from RESPONDED_APPLICANTS where RESUME_ID = (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant') and NAME = 'Junior Frontend Designer') and VACANCY_ID = (select ID from VACANCIES where NAME = 'Дизайнер сайтов' and author_id = (select ID from USERS where NAME = 'Dastan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'employer')), 'Вы нам не подходите');
 
 insert into contact_types(type)
 values ('email'),
@@ -142,5 +145,5 @@ values ('email'),
        ('Telegram');
 
 insert into contacts_info(type_id, resume_id, info)
-values (1, 1, 'aktandzmbkv@gmail.com'),
-       (4, 2, '@pooreshqqq');
+values (select ID from CONTACT_TYPES where TYPE = 'email', select ID from RESUMES where NAME = 'Junior Frontend Designer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), 'test@example.com'),
+       (select ID from CONTACT_TYPES where TYPE = 'Telegram', select ID from RESUMES where NAME = 'Junior Frontend Designer' and applicant_id = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'), '@testtelegram');

@@ -12,12 +12,12 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Resume {
-    private int id;
-    private int applicantId;
+    private Integer id;
+    private Integer applicantId;
     private String name;
-    private int categoryId;
-    private double salary;
-    private boolean isActive;
+    private Integer categoryId;
+    private Double salary;
+    private Boolean isActive;
     private LocalDateTime createdDate;
     private LocalDateTime updateTime;
 

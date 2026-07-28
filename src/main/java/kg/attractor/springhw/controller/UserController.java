@@ -1,8 +1,12 @@
 package kg.attractor.springhw.controller;
 
 
+import jakarta.websocket.server.PathParam;
 import kg.attractor.springhw.dto.CreateUserDto;
+import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.dto.VacancyDto;
+import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.service.impl.UserServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +21,36 @@ import java.util.List;
 @RequestMapping("/users")
 public class UserController {
     private final UserServiceImpl userService;
+
+    @GetMapping("/search_by_name")
+    public UserDto findUserByName(@RequestParam String name){
+        return userService.findUserByName(name);
+    }
+
+    @GetMapping("/search_by_email")
+    public UserDto findUserByEmail(@RequestParam String email){
+        return userService.findUserByEmail(email);
+    }
+
+    @GetMapping("/search_by_phone_number")
+    public UserDto findUserByPhoneNumber(@RequestParam String phoneNumber){
+        return userService.findUserByPhoneNumber(phoneNumber);
+    }
+
+    @GetMapping("/is_user_exists")
+    public Boolean isUserExists(@RequestParam String email){
+        return userService.isUserExists(email);
+    }
+
+    @GetMapping("/applicants/{id}/resumes")
+    public List<ResumeDto> findApplicantsResumes(@PathVariable Integer id){
+        return userService.findApplicantsResumes(id);
+    }
+
+    @GetMapping("/applicants/{id}/applied_vacancies")
+    public List<VacancyDto> findApplicantsAppliedVacancies(@PathVariable Integer id){
+        return userService.findApplicantsAppliedVacancies(id);
+    }
 
     @GetMapping("/applicants/{id}")
     public UserDto findApplicant(@PathVariable Integer id){

@@ -19,7 +19,7 @@ public class ResumeMapper implements RowMapper<Resume> {
         resume.setName(rs.getString("name"));
         resume.setCategoryId(rs.getInt("category_id"));
         resume.setSalary(rs.getDouble("salary"));
-        resume.setActive(rs.getBoolean("is_active"));
+        resume.setIsActive(rs.getBoolean("is_active"));
         resume.setCreatedDate(rs.getObject("created_date", LocalDateTime.class));
         resume.setUpdateTime(rs.getObject("update_time", LocalDateTime.class));
         return resume;

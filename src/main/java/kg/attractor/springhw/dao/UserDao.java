@@ -1,8 +1,12 @@
 package kg.attractor.springhw.dao;
 
 import kg.attractor.springhw.dto.CreateUserDto;
+import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.dto.VacancyDto;
+import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.model.User;
+import kg.attractor.springhw.model.Vacancy;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.support.DataAccessUtils;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -90,5 +94,17 @@ public class UserDao {
         String sql = "select * from USERS";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
+    }
+
+    public List<Resume> findApplicantResumes(Integer id) {
+        String sql = "select * from RESUMES where APPLICANT_ID in (select ID from USERS where ID = ? and ACCOUNT_TYPE = 'applicant')";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
+    }
+
+    public List<Vacancy> findApplicantsAppliedVacancies(Integer id) {
+        String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and ACCOUNT_TYPE = 'applicant')))";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
     }
 }

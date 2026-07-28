@@ -2,9 +2,13 @@ package kg.attractor.springhw.service.impl;
 
 import kg.attractor.springhw.dao.UserDao;
 import kg.attractor.springhw.dto.CreateUserDto;
+import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.dto.VacancyDto;
 import kg.attractor.springhw.exception.UserNotFoundException;
+import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.model.User;
+import kg.attractor.springhw.model.Vacancy;
 import kg.attractor.springhw.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,23 +22,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto findUserByName(String name){
-        var user = userDao.findUserByName(name).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByName(name).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findUserByPhoneNumber(String phoneNumber){
-        var user = userDao.findUserByPhoneNumber(phoneNumber).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByPhoneNumber(phoneNumber).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findUserByEmail(String email){
-        var user = userDao.findUserByEmail(email).orElseThrow(UserNotFoundException::new);
-
-        return userMapper(user);
+        return userMapper(userDao.findUserByEmail(email).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
@@ -44,16 +42,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto findApplicant(Integer id) {
-        var user = userDao.findApplicant(id);
-
-        return userMapper(user);
+        return userMapper(userDao.findApplicant(id));
     }
 
     @Override
     public UserDto findEmployer(Integer id) {
-        var user = userDao.findEmployer(id);
-
-        return userMapper(user);
+        return userMapper(userDao.findEmployer(id));
     }
 
     @Override
@@ -63,28 +57,55 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> findAllApplicants() {
-        var applicants = userDao.getAllApplicants();
-
-        return applicants.stream()
+        return userDao.getAllApplicants()
+                .stream()
                 .map(this::userMapper)
                 .toList();
     }
 
     @Override
     public List<UserDto> findAllEmployers() {
-        var employers = userDao.getAllEmployers();
-
-        return employers.stream()
-                .map(this::userMapper).toList();
+        return userDao.getAllEmployers()
+                .stream()
+                .map(this::userMapper)
+                .toList();
     }
 
     @Override
     public List<UserDto> findAllUsers() {
-        var users = userDao.findAllUsers();
-
-        return users.stream()
+        return userDao.findAllUsers()
+                .stream()
                 .map(this::userMapper)
                 .toList();
+    }
+
+    @Override
+    public List<ResumeDto> findApplicantsResumes(Integer id) {
+        return userDao.findApplicantResumes(id)
+                .stream()
+                .map(this::resumeMapper)
+                .toList();
+    }
+
+    @Override
+    public List<VacancyDto> findApplicantsAppliedVacancies(Integer id) {
+        return userDao.findApplicantsAppliedVacancies(id)
+                .stream()
+                .map(this::vacancyMapper)
+                .toList();
+    }
+
+    private ResumeDto resumeMapper(Resume resume){
+        return ResumeDto.builder()
+                .id(resume.getId())
+                .applicantId(resume.getApplicantId())
+                .name(resume.getName())
+                .categoryId(resume.getCategoryId())
+                .salary(resume.getSalary())
+                .isActive(resume.getIsActive())
+                .createdDate(resume.getCreatedDate())
+                .updateTime(resume.getUpdateTime())
+                .build();
     }
 
     private UserDto userMapper(User user){
@@ -98,5 +119,21 @@ public class UserServiceImpl implements UserService {
                 .phoneNumber(user.getPhoneNumber())
                 .avatar(user.getAvatar())
                 .accountType(user.getAccountType()).build();
+    }
+
+    private VacancyDto vacancyMapper(Vacancy vacancy){
+        return VacancyDto.builder()
+                .id(vacancy.getId())
+                .name(vacancy.getName())
+                .description(vacancy.getDescription())
+                .categoryId(vacancy.getCategoryId())
+                .salary(vacancy.getSalary())
+                .expFrom(vacancy.getExpFrom())
+                .expTo(vacancy.getExpTo())
+                .isActive(vacancy.getIsActive())
+                .authorId(vacancy.getAuthorId())
+                .createdDate(vacancy.getCreatedDate())
+                .updateTime(vacancy.getUpdateTime())
+                .build();
     }
 }
