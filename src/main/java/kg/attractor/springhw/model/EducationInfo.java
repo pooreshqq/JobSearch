@@ -13,8 +13,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EducationInfo {
-    private int id;
-    private int resumeId;
+    private Integer id;
+    private Integer resumeId;
     private String institution;
     private String program;
     private LocalDate startDate;

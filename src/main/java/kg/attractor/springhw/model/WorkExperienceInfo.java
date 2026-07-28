@@ -10,8 +10,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class WorkExperienceInfo {
-    private int id;
-    private int years;
+    private Integer id;
+    private Integer years;
     private String companyName;
     private String position;
     private String responsibilities;

@@ -12,8 +12,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Message {
-    private int id;
+    private Integer id;
     private LocalDateTime timestamp;
     private String content;
-    private int respondedApplicants;
+    private Integer respondedApplicants;
 }

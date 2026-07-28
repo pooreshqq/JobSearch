@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ContactType {
-    private int id;
+    private Integer id;
     private String type;
 
 }

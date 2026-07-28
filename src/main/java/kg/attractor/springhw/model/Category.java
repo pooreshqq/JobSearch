@@ -10,7 +10,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Category {
-    private int id;
+    private Integer id;
     private String name;
-    private int parentId;
+    private Integer parentId;
 }
