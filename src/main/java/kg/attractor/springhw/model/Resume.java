@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class Resume {
     private Integer id;
     private Integer applicantId;
-    private Integer name;
+    private String name;
     private Integer categoryId;
     private Double salary;
     private Boolean isActive;
