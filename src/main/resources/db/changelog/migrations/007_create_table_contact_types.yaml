@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 0
+      id: 007
       author: admin
       changes:
         - createTable:
