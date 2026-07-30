@@ -1,3 +1,6 @@
+--liquibase formatted sql
+--changeset Aktan Dzhumabekov:4
+
 insert into CATEGORIES(name)
 values ('Программист'),
        ('Дизайнер'),

@@ -1,3 +1,6 @@
+--liquibase formatted sql
+--changeset Aktan Dzhumabekov:6
+
 insert into VACANCIES(name, description, category_id, salary, exp_from, exp_to, is_active, author_id, created_date, UPDATE_TIME)
 values ('Junior Java Backend Developer',
         'Нуждаемся в бэкенд программисте, опыт не требуется',

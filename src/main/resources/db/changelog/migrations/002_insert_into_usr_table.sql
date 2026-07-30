@@ -1,3 +1,7 @@
+--liquibase formatted sql
+--changeset Aktan Dzhumabekov:2
+
+
 insert into USERS(name, surname, age, email, password, phone_number, avatar, account_type)
 values ('Aktan', 'Dzhumabekov', 20, 'test1@example.com', '123qwerty', '+996001000000', null, 'applicant'),
        ('Ilyas', 'Dzhaparov', 20, 'test2@example.com', '123qwerty', '+996001000001', null, 'applicant'),

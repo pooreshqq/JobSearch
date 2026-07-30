@@ -1,3 +1,6 @@
+--liquibase formatted sql
+--changeset Aktan Dzhumabekov:10
+
 insert into RESUMES(applicant_id, name, category_id, salary)
 values (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant',
         'Backend Developer',

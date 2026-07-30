@@ -1,3 +1,6 @@
+--liquibase formatted sql
+--changeset Aktan Dzhumabekov:12
+
 insert into CONTACT_INFO(type_id, resume_id, info)
 values (select ID from CONTACT_TYPES where TYPE = 'Telegram',
         select ID from RESUMES where NAME = 'Backend Developer' and APPLICANT_ID = (select ID from USERS where NAME = 'Aktan' and SURNAME = 'Dzhumabekov' and ACCOUNT_TYPE = 'applicant'),
