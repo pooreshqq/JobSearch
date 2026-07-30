@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 007
-      author: admin
+      author: Aktan Dzhumabekov
       changes:
         - createTable:
             tableName: contact_types

@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
-      id: 009
-      author: admin
+      id: 9
+      author: Aktan Dzhumabekov
       changes:
         - createTable:
             tableName: resumes
