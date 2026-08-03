@@ -21,7 +21,7 @@ databaseChangeLog:
                     foreignKeyName: fk_work_exp_info_resume_id
                     references: RESUMES(id)
               - column:
-                  name: year
+                  name: years
                   type: int
                   constraints:
                     nullable: false
