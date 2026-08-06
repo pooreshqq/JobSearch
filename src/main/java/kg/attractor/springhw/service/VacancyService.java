@@ -20,4 +20,6 @@ public interface VacancyService {
     void editVacancy(Integer id, CreateVacancyDto createVacancyDto);
 
     void deleteVacancy(Integer id);
+
+    List<VacancyDto> getEmployerVacancies(Integer id);
 }
