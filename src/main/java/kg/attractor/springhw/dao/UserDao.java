@@ -86,7 +86,7 @@ public class UserDao {
     }
 
     public List<User> getAllEmployers() {
-        String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
+        String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer')";
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
