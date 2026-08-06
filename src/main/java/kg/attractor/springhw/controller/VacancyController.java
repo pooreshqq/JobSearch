@@ -27,11 +27,6 @@ public class VacancyController {
         return vacancyService.findVacanciesByCategory(id);
     }
 
-    @GetMapping("/employer/{id}")
-    public List<VacancyDto> getEmployerVacancies(@PathVariable Integer id){
-        return vacancyService.getEmployerVacancies(id);
-    }
-
     @GetMapping("{id}/applicants")
     public List<User> getApplicants(@PathVariable Integer id){
         return vacancyService.findApplicants(id);

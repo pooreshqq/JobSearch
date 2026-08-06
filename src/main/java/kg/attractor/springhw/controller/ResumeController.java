@@ -28,11 +28,6 @@ public class ResumeController {
         return resumeService.getAllResumesByCategory(id);
     }
 
-    @GetMapping("/applicant/{id}")
-    public List<ResumeDto> getAllApplicantResumes(@PathVariable Integer id){
-        return resumeService.getApplicantResumes(id);
-    }
-
     @GetMapping("/{id}")
     public ResumeDto getResumeById(@PathVariable Integer id){
         return resumeService.getResumeById(id);
