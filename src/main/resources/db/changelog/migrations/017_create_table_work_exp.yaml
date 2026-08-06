@@ -1,10 +1,10 @@
 databaseChangeLog:
   - changeSet:
-      id: 001
+      id: 17
       author: Aktan Dzhumabekov
       changes:
         - createTable:
-            tableName: users
+            tableName: work_experience_info
             columns:
               - column:
                   name: id
@@ -14,39 +14,27 @@ databaseChangeLog:
                     nullable: false
                     primaryKey: true
               - column:
-                  name: name
-                  type: varchar(100)
+                  name: resume_id
+                  type: int
                   constraints:
                     nullable: false
+                    foreignKeyName: fk_work_exp_info_resume_id
+                    references: RESUMES(id)
               - column:
-                  name: surname
-                  type: varchar(100)
-                  constraints:
-                    nullable: false
-              - column:
-                  name: age
+                  name: years
                   type: int
                   constraints:
                     nullable: false
               - column:
-                  name: email
-                  type: varchar(255)
-                  constraints:
-                    nullable: false
-                    unique: true
-              - column:
-                  name: password
+                  name: company_name
                   type: varchar(255)
                   constraints:
                     nullable: false
               - column:
-                  name: phone_number
-                  type: varchar(55)
+                  name: position
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
               - column:
-                  name: avatar
+                  name: responsibilities
                   type: varchar(500)
-              - column:
-                  name: account_type
-                  type: varchar(50)
-                  constraints:
-                    nullable: false

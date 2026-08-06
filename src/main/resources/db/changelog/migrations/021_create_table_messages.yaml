@@ -1,10 +1,10 @@
 databaseChangeLog:
   - changeSet:
-      id: 17
+      id: 21
       author: Aktan Dzhumabekov
       changes:
         - createTable:
-            tableName: responded_applicants
+            tableName: messages
             columns:
               - column:
                   name: id
@@ -14,19 +14,18 @@ databaseChangeLog:
                     nullable: false
                     primaryKey: true
               - column:
-                  name: resume_id
+                  name: responded_applicants_id
                   type: int
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_responded_app_resumes_id
-                    references: RESUMES(id)
+                    foreignKeyName: fk_responded_applicants
+                    references: RESPONDED_APPLICANTS(id)
               - column:
-                  name: vacancy_id
-                  type: int
+                  name: content
+                  type: varchar(500)
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_responded_app_vacancy_id
-                    references: VACANCIES(id)
               - column:
-                  name: confirmation
-                  type: boolean
+                  name: timestamp
+                  type: timestamp
+                  defaultValueComputed: now()

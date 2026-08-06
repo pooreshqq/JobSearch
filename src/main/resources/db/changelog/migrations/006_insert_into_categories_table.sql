@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset Aktan Dzhumabekov:4
+--changeset Aktan Dzhumabekov:6
 
 insert into CATEGORIES(name)
 values ('Программист'),

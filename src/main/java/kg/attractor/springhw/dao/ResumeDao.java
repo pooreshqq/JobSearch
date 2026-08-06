@@ -57,7 +57,7 @@ public class ResumeDao {
     }
 
     public List<Resume> getApplicantResumes(Integer id) {
-        String sql = "select * from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ?)";
+        String sql = "select * from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))";
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
     }
 }

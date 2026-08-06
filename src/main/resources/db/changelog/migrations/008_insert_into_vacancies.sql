@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset Aktan Dzhumabekov:6
+--changeset Aktan Dzhumabekov:8
 
 insert into VACANCIES(name, description, category_id, salary, exp_from, exp_to, is_active, author_id, created_date, UPDATE_TIME)
 values ('Junior Java Backend Developer',
@@ -9,7 +9,7 @@ values ('Junior Java Backend Developer',
         0,
         1,
         true,
-        select ID from USERS where name = 'Dastan' and surname = 'Dzhumabekov' and ACCOUNT_TYPE = 'employer',
+        select ID from USERS where name = 'Dastan' and surname = 'Dzhumabekov' and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'),
         '2026-07-28',
         null),
 
@@ -20,7 +20,7 @@ values ('Junior Java Backend Developer',
          1,
          2,
          true,
-         select ID from USERS where name = 'Dastan' and surname = 'Dzhumabekov' and ACCOUNT_TYPE = 'employer',
+         select ID from USERS where name = 'Dastan' and surname = 'Dzhumabekov' and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'),
          '2026-07-29',
          null);
 
@@ -32,7 +32,7 @@ values ('Учитель информатики в школу',
         0,
         15,
         true,
-        select ID from USERS where NAME = 'Salman' and SURNAME = 'Saparaliev' and ACCOUNT_TYPE = 'employer',
+        select ID from USERS where NAME = 'Salman' and SURNAME = 'Saparaliev' and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'),
         '2026-01-16'),
 
         ('Senior Data Engineer',
@@ -42,5 +42,5 @@ values ('Учитель информатики в школу',
          5,
          7,
          true,
-         select ID from USERS where NAME = 'Salman' and SURNAME = 'Saparaliev' and ACCOUNT_TYPE = 'employer',
+         select ID from USERS where NAME = 'Salman' and SURNAME = 'Saparaliev' and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'),
          '2026-07-26');

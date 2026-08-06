@@ -61,32 +61,32 @@ public class UserDao {
     }
 
     public User findApplicant(Integer id) {
-        String sql = "select * from USERS where ID = ? and ACCOUNT_TYPE = 'applicant'";
+        String sql = "select * from USERS where ID = ? and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
 
         return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
     }
 
     public User findEmployer(Integer id) {
-        String sql = "select * from USERS where ID = ? and ACCOUNT_TYPE = 'employer'";
+        String sql = "select * from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer')";
 
         return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
 
     }
 
     public void register(CreateUserDto createUserDto) {
-        String sql = "insert into USERS(NAME, SURNAME, AGE, EMAIL, PASSWORD, PHONE_NUMBER, AVATAR, ACCOUNT_TYPE) values(?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "insert into USERS(NAME, SURNAME, AGE, EMAIL, PASSWORD, PHONE_NUMBER, AVATAR, USER_TYPE_ID) values(?, ?, ?, ?, ?, ?, ?, ?)";
 
-        jdbcTemplate.update(sql, createUserDto.getName(), createUserDto.getSurname(), createUserDto.getAge(), createUserDto.getEmail(), createUserDto.getPassword(), createUserDto.getPhoneNumber(), createUserDto.getAvatar(), createUserDto.getAccountType());
+        jdbcTemplate.update(sql, createUserDto.getName(), createUserDto.getSurname(), createUserDto.getAge(), createUserDto.getEmail(), createUserDto.getPassword(), createUserDto.getPhoneNumber(), createUserDto.getAvatar(), createUserDto.getUserTypeId());
     }
 
     public List<User> getAllApplicants() {
-        String sql = "select * from USERS where ACCOUNT_TYPE = 'applicant'";
+        String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
     public List<User> getAllEmployers() {
-        String sql = "select * from USERS where ACCOUNT_TYPE = 'employer'";
+        String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
@@ -97,13 +97,13 @@ public class UserDao {
     }
 
     public List<Resume> findApplicantResumes(Integer id) {
-        String sql = "select * from RESUMES where APPLICANT_ID in (select ID from USERS where ID = ? and ACCOUNT_TYPE = 'applicant')";
+        String sql = "select * from RESUMES where APPLICANT_ID in (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
     }
 
     public List<Vacancy> findApplicantsAppliedVacancies(Integer id) {
-        String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and ACCOUNT_TYPE = 'applicant')))";
+        String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
     }

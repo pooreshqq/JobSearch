@@ -1,21 +1,27 @@
 databaseChangeLog:
   - changeSet:
-      id: 21
+      id: 5
       author: Aktan Dzhumabekov
       changes:
         - createTable:
-            tableName: USER_TYPES
+            tableName: categories
             columns:
               - column:
                   name: id
                   type: int
                   autoIncrement: true
                   constraints:
-                    nullable: false
                     primaryKey: true
+                    nullable: false
               - column:
-                  name: type
-                  type: varchar(25)
+                  name: name
+                  type: varchar(255)
                   constraints:
                     nullable: false
-                    unique: true
+              - column:
+                  name: parent_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_parent_id
+                    references: categories(id)
+

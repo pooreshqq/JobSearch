@@ -119,7 +119,7 @@ public class UserServiceImpl implements UserService {
                 .password(user.getPassword())
                 .phoneNumber(user.getPhoneNumber())
                 .avatar(user.getAvatar())
-                .accountType(user.getAccountType()).build();
+                .userTypeId(user.getUserTypeId()).build();
     }
 
     private VacancyDto vacancyMapper(Vacancy vacancy){

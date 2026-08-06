@@ -14,6 +14,6 @@ public class CreateUserDto {
     private String email;
     private String phoneNumber;
     private String avatar;
-    private String accountType;
+    private String userTypeId;
     private String password;
 }

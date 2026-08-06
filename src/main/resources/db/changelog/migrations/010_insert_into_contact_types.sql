@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset Aktan Dzhumabekov:8
+--changeset Aktan Dzhumabekov:10
 
 insert into CONTACT_TYPES(type)
 values ('Telegram'),

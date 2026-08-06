@@ -1,45 +1,54 @@
 databaseChangeLog:
   - changeSet:
-      id: 13
+      id: 3
       author: Aktan Dzhumabekov
       changes:
         - createTable:
-            tableName: education_info
+            tableName: users
             columns:
               - column:
                   name: id
                   type: int
                   autoIncrement: true
                   constraints:
+                    nullable: false
                     primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
                     nullable: false
               - column:
-                  name: resume_id
+                  name: surname
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: age
                   type: int
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_edu_info_resume_id
-                    references: RESUMES(id)
               - column:
-                  name: institution
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
                   type: varchar(255)
                   constraints:
                     nullable: false
               - column:
-                  name: program
-                  type: varchar(255)
-                  constraints:
-                    nullable: false
+                  name: phone_number
+                  type: varchar(55)
               - column:
-                  name: start_date
-                  type: date
-                  constraints:
-                    nullable: false
+                  name: avatar
+                  type: varchar(500)
               - column:
-                  name: end_date
-                  type: date
-              - column:
-                  name: degree
-                  type: varchar(100)
+                  name: user_type_id
+                  type: int
                   constraints:
+                    foreignKeyName: fk_user_type_id
+                    references: USER_TYPES(ID)
                     nullable: false

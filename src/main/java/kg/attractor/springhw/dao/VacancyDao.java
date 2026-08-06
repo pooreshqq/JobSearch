@@ -69,7 +69,7 @@ public class VacancyDao {
     }
 
     public List<Vacancy> getEmployerVacancies(Integer id) {
-        String sql = "select * from VACANCIES where AUTHOR_ID = (select ID from USERS where ID = ? and ACCOUNT_TYPE = 'employer'";
+        String sql = "select * from VACANCIES where AUTHOR_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
     }

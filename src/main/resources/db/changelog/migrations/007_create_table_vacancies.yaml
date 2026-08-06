@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 005
+      id: 7
       author: Aktan Dzhumabekov
       changes:
         - createTable:
