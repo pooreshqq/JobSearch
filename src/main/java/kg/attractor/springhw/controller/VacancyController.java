@@ -38,8 +38,8 @@ public class VacancyController {
     }
 
     @PostMapping("/{id}/apply")
-    public ResponseEntity<Void> apply(@PathVariable Integer vacancyId, @RequestBody Integer resumeId){
-        vacancyService.apply(vacancyId, resumeId);
+    public ResponseEntity<Void> apply(@PathVariable Integer id, @RequestBody Integer resumeId){
+        vacancyService.apply(id, resumeId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
