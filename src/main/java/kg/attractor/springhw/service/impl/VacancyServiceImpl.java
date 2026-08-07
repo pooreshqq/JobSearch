@@ -52,6 +52,14 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
+    public List<VacancyDto> getEmployerVacancies(Integer id) {
+        return vacancyDao.getEmployerVacancies(id)
+                .stream()
+                .map(this::vacancyMapper)
+                .toList();
+    }
+
+    @Override
     public void deleteVacancy(Integer id) {
         vacancyDao.deleteVacancy(id);
     }

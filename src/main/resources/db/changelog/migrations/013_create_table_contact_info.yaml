@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 13
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: contact_info
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: type_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_type_id
+                    references: CONTACT_TYPES(id)
+              - column:
+                  name: resume_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_con_info_resumes_id
+                    references: RESUMES(id)
+              - column:
+                  name: info
+                  type: varchar(255)

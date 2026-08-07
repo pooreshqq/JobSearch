@@ -16,4 +16,8 @@ public interface ResumeService{
     void editResume(Integer id, CreateResumeDto createResumeDto);
 
     void deleteResume(Integer id);
+
+    ResumeDto getResumeById(Integer id);
+
+    List<ResumeDto> getApplicantResumes(Integer id);
 }

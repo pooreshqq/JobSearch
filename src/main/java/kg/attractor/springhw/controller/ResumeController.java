@@ -28,6 +28,11 @@ public class ResumeController {
         return resumeService.getAllResumesByCategory(id);
     }
 
+    @GetMapping("/{id}")
+    public ResumeDto getResumeById(@PathVariable Integer id){
+        return resumeService.getResumeById(id);
+    }
+
     @PostMapping
     public ResponseEntity<Void> createResume(@RequestBody CreateResumeDto createResumeDto){
         resumeService.createResume(createResumeDto);

@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 21
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: messages
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: responded_applicants_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_responded_applicants
+                    references: RESPONDED_APPLICANTS(id)
+              - column:
+                  name: content
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: timestamp
+                  type: timestamp
+                  defaultValueComputed: now()

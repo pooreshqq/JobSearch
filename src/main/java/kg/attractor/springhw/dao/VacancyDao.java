@@ -67,4 +67,10 @@ public class VacancyDao {
         String sql = "delete from VACANCIES where ID = ?";
         jdbcTemplate.update(sql, id);
     }
+
+    public List<Vacancy> getEmployerVacancies(Integer id) {
+        String sql = "select * from VACANCIES where AUTHOR_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'))";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
+    }
 }

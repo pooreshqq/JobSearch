@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 11
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: resumes
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: applicant_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_applicant_id
+                    references: USERS(id)
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_resumes_category_id
+                    references: CATEGORIES(id)
+              - column:
+                  name: salary
+                  type: real
+              - column:
+                  name: is_active
+                  type: boolean
+                  defaultValueBoolean: true
+              - column:
+                  name: created_date
+                  type: timestamp
+                  defaultValueComputed: now()
+              - column:
+                  name: update_time
+                  type: timestamp
+                  defaultValueComputed: now()

@@ -4,7 +4,6 @@ import kg.attractor.springhw.dao.mappers.ResumeMapper;
 import kg.attractor.springhw.dto.CreateResumeDto;
 import kg.attractor.springhw.model.Resume;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -49,5 +48,16 @@ public class ResumeDao {
         String sql = "delete from RESUMES where ID = ?";
 
         jdbcTemplate.update(sql, id);
+    }
+
+    public Resume getResumeById(Integer id) {
+        String sql = "select * from RESUMES where ID = ?";
+
+        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Resume.class), id);
+    }
+
+    public List<Resume> getApplicantResumes(Integer id) {
+        String sql = "select * from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
     }
 }

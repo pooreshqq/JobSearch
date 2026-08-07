@@ -119,7 +119,7 @@ public class UserServiceImpl implements UserService {
                 .password(user.getPassword())
                 .phoneNumber(user.getPhoneNumber())
                 .avatar(user.getAvatar())
-                .accountType(user.getAccountType()).build();
+                .userTypeId(user.getUserTypeId()).build();
     }
 
     private VacancyDto vacancyMapper(Vacancy vacancy){
@@ -136,5 +136,10 @@ public class UserServiceImpl implements UserService {
                 .createdDate(vacancy.getCreatedDate())
                 .updateTime(vacancy.getUpdateTime())
                 .build();
+    }
+
+    @Override
+    public void editUser(CreateUserDto createUserDto, Integer id) {
+        userDao.editUser(createUserDto, id);
     }
 }

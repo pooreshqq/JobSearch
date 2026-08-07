@@ -1,13 +1,13 @@
 package kg.attractor.springhw.controller;
 
 
-import jakarta.websocket.server.PathParam;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
 import kg.attractor.springhw.dto.VacancyDto;
-import kg.attractor.springhw.model.Resume;
+import kg.attractor.springhw.service.impl.ResumeServiceImpl;
 import kg.attractor.springhw.service.impl.UserServiceImpl;
+import kg.attractor.springhw.service.impl.VacancyServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +21,18 @@ import java.util.List;
 @RequestMapping("/users")
 public class UserController {
     private final UserServiceImpl userService;
+    private final ResumeServiceImpl resumeService;
+    private final VacancyServiceImpl vacancyService;
+
+    @GetMapping("/{id}/resumes")
+    public List<ResumeDto> getAllApplicantResumes(@PathVariable Integer id){
+        return resumeService.getApplicantResumes(id);
+    }
+
+    @GetMapping("/{id}/vacancies")
+    public List<VacancyDto> getEmployerVacancies(@PathVariable Integer id){
+        return vacancyService.getEmployerVacancies(id);
+    }
 
     @GetMapping("/search_by_name")
     public UserDto findUserByName(@RequestParam String name){
@@ -62,13 +74,6 @@ public class UserController {
         return userService.findEmployer(id);
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
-        userService.register(createUserDto);
-
-        return ResponseEntity.status(HttpStatus.OK).build();
-    }
-
     @GetMapping("/applicants")
     public List<UserDto> findAllApplicants(){
         return userService.findAllApplicants();
@@ -83,4 +88,20 @@ public class UserController {
     public List<UserDto> findAllUsers(){
         return userService.findAllUsers();
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
+        userService.register(createUserDto);
+
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer id){
+        userService.editUser(createUserDto, id);
+
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+
 }

@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 19
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: responded_applicants
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: resume_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_responded_app_resumes_id
+                    references: RESUMES(id)
+              - column:
+                  name: vacancy_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_responded_app_vacancy_id
+                    references: VACANCIES(id)
+              - column:
+                  name: confirmation
+                  type: boolean

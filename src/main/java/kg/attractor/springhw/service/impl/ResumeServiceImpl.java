@@ -26,6 +26,19 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
+    public ResumeDto getResumeById(Integer id) {
+        return resumeMapper(resumeDao.getResumeById(id));
+    }
+
+    @Override
+    public List<ResumeDto> getApplicantResumes(Integer id) {
+        return resumeDao.getApplicantResumes(id)
+                .stream()
+                .map(this::resumeMapper)
+                .toList();
+    }
+
+    @Override
     public List<ResumeDto> getAllResumesByCategory(Integer id) {
         return resumeDao.findResumesByCategory(id)
                 .stream()
