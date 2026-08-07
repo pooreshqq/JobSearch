@@ -15,6 +15,6 @@ public class UserDto {
     private String email;
     private String phoneNumber;
     private String avatar;
-    private String userTypeId;
+    private Integer userTypeId;
     private String password;
 }

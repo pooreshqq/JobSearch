@@ -129,7 +129,7 @@ public class UserDao {
                         .addValue("name", createUserDto.getName())
                         .addValue("surname", createUserDto.getSurname())
                         .addValue("age", createUserDto.getAge())
-                        .addValue("email", createUserDto.getPassword())
+                        .addValue("email", createUserDto.getEmail())
                         .addValue("password", createUserDto.getPassword())
                         .addValue("phone_number", createUserDto.getPhoneNumber())
                         .addValue("avatar", createUserDto.getAvatar())
