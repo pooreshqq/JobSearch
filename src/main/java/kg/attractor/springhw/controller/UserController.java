@@ -74,13 +74,6 @@ public class UserController {
         return userService.findEmployer(id);
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
-        userService.register(createUserDto);
-
-        return ResponseEntity.status(HttpStatus.OK).build();
-    }
-
     @GetMapping("/applicants")
     public List<UserDto> findAllApplicants(){
         return userService.findAllApplicants();
@@ -95,4 +88,20 @@ public class UserController {
     public List<UserDto> findAllUsers(){
         return userService.findAllUsers();
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
+        userService.register(createUserDto);
+
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer id){
+        userService.editUser(createUserDto, id);
+
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+
 }

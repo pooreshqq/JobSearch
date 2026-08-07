@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.support.DataAccessUtils;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,6 +22,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UserDao {
     private final JdbcTemplate jdbcTemplate;
+    private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
     public Optional<User> findUserByName(String name){
         String sql = "select * from USERS where NAME = ?";
@@ -106,5 +109,30 @@ public class UserDao {
         String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
+    }
+
+    public void editUser(CreateUserDto createUserDto, Integer id) {
+        String sql = "update USERS set NAME = :name, "
+                + "SURNAME = :surname, "
+                + "AGE = :age, "
+                + "EMAIL = :email, "
+                + "PASSWORD = :password, "
+                + "PHONE_NUMBER = :phone_number, "
+                + "AVATAR = :avatar, "
+                + "USER_TYPE_ID = :user_type_id "
+                + "where ID = :id";
+
+        namedParameterJdbcTemplate.update(
+                sql,
+                new MapSqlParameterSource()
+                        .addValue("id", id)
+                        .addValue("name", createUserDto.getName())
+                        .addValue("surname", createUserDto.getSurname())
+                        .addValue("age", createUserDto.getAge())
+                        .addValue("email", createUserDto.getPassword())
+                        .addValue("password", createUserDto.getPassword())
+                        .addValue("phone_number", createUserDto.getPhoneNumber())
+                        .addValue("avatar", createUserDto.getAvatar())
+                        .addValue("user_type_id", createUserDto.getUserTypeId()));
     }
 }

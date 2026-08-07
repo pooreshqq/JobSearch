@@ -32,4 +32,6 @@ public interface UserService {
     List<ResumeDto> findApplicantsResumes(Integer id);
 
     List<VacancyDto> findApplicantsAppliedVacancies(Integer id);
+
+    void editUser(CreateUserDto createUserDto, Integer id);
 }

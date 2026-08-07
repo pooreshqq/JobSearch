@@ -137,4 +137,9 @@ public class UserServiceImpl implements UserService {
                 .updateTime(vacancy.getUpdateTime())
                 .build();
     }
+
+    @Override
+    public void editUser(CreateUserDto createUserDto, Integer id) {
+        userDao.editUser(createUserDto, id);
+    }
 }
