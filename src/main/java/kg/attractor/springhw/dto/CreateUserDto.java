@@ -16,7 +16,11 @@ public class CreateUserDto {
     @NotBlank(message = "Фамилия пользователя не должно быть пустым")
     private String surname;
 
-    private int age;
+    @Min(
+            value = 18,
+            message = "Ваш возраст должен быть не менее 18 лет"
+    )
+    private Integer age;
 
     @NotBlank(message = "Почта должна быть указана")
     @Email(message = "Неверный формат почты")
