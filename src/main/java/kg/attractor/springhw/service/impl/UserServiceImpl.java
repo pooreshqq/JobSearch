@@ -43,12 +43,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto findApplicant(Integer id) {
-        return userMapper(userDao.findApplicant(id));
+        return userMapper(userDao.findApplicant(id).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findEmployer(Integer id) {
-        return userMapper(userDao.findEmployer(id));
+        return userMapper(userDao.findEmployer(id).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
