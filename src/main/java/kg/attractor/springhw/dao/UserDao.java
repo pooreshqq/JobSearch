@@ -90,13 +90,13 @@ public class UserDao {
         jdbcTemplate.update(sql, createUserDto.getName(), createUserDto.getSurname(), createUserDto.getAge(), createUserDto.getEmail(), createUserDto.getPassword(), createUserDto.getPhoneNumber(), createUserDto.getAvatar(), createUserDto.getUserTypeId());
     }
 
-    public List<User> getAllApplicants() {
+    public List<User> findAllApplicants() {
         String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
-    public List<User> getAllEmployers() {
+    public List<User> findAllEmployers() {
         String sql = "select * from USERS where  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer')";
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
