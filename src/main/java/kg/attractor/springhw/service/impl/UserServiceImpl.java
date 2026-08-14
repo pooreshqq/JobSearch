@@ -37,9 +37,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Boolean isUserExists(String email){
-        Integer count = userDao.isUserExists(email);
-        return count > 0;
+    public Boolean isUserExists(String email) {
+        return userDao.isUserExists(email);
     }
 
     @Override

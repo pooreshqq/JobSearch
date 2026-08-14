@@ -57,10 +57,10 @@ public class UserDao {
     }
 
 
-    public Integer isUserExists(String email){
-        String sql = "select COUNT(ID) from USERS where EMAIL = ?";
+    public boolean isUserExists(String email) {
+        String sql = "select EXISTS(select 1 from USERS where EMAIL = ?)";
 
-        return jdbcTemplate.queryForObject(sql, Integer.class, email);
+        return Boolean.TRUE.equals(jdbcTemplate.queryForObject(sql, Boolean.class, email));
     }
 
     public Optional<User> findApplicant(Integer applicantId) {
