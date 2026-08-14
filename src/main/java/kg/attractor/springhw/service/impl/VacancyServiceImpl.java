@@ -32,12 +32,10 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public List<User> findApplicants(Integer id) {
-        return vacancyDao.findApplicants(id);
-    }
-
-    @Override
     public void apply(Integer vacancyId, Integer resumeId) {
+        vacancyDao.findVacancyById(vacancyId).orElseThrow(VacancyNotFoundException::new);
+        resumeDao.findResumeById(resumeId).orElseThrow(ResumeNotFoundException::new);
+
         vacancyDao.apply(vacancyId, resumeId);
     }
 

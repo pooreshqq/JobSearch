@@ -19,6 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserDao userDao;
+    private final VacancyDao vacancyDao;
 
     @Override
     public UserDto findUserByName(String name){
@@ -81,12 +82,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<VacancyDto> findApplicantsAppliedVacancies(Integer id) {
-        userDao.findApplicant(id).orElseThrow(UserNotFoundException::new);
+    public List<UserDto> findApplicantsByVacancyId(Integer vacancyId) {
+        vacancyDao.findVacancyById(vacancyId).orElseThrow(VacancyNotFoundException::new);
 
-        return userDao.findApplicantsAppliedVacancies(id)
+        return userDao.findApplicantsByVacancyId(vacancyId)
                 .stream()
-                .map(this::vacancyMapper)
+                .map(this::userMapper)
                 .toList();
     }
 

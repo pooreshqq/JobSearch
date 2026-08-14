@@ -50,9 +50,9 @@ public class UserController {
         return userService.isUserExists(email);
     }
 
-    @GetMapping("/applicants/{id}/applied_vacancies")
-    public List<VacancyDto> findApplicantsAppliedVacancies(@PathVariable Integer id){
-        return userService.findApplicantsAppliedVacancies(id);
+    @GetMapping("/vacancy/{vacancyId}")
+    public List<UserDto> findApplicantsByVacancyId(@PathVariable Integer vacancyId){
+        return userService.findApplicantsByVacancyId(vacancyId);
     }
 
     @GetMapping("/applicants/{id}")

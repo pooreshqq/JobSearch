@@ -39,12 +39,6 @@ public class VacancyDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
     }
 
-    public List<User> findApplicants(Integer id){
-        String sql = "select * from USERS where ID in (select APPLICANT_ID from RESUMES where ID in (select RESUME_ID from RESPONDED_APPLICANTS where VACANCY_ID = ?))";
-
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id);
-    }
-
     public void apply(Integer vacancyId, Integer resumeId) {
         String sql = "insert into RESPONDED_APPLICANTS(RESUME_ID, VACANCY_ID) values (?, ?)";
 
@@ -72,5 +66,11 @@ public class VacancyDao {
         String sql = "select * from VACANCIES where AUTHOR_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'))";
 
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
+    }
+
+    public List<Vacancy> findAppliedVacanciesByApplicant(Integer applicantId) {
+        String sql = "select * from VACANCIES where ID in (select ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))))";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class),applicantId);
     }
 }

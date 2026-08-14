@@ -11,8 +11,6 @@ public interface VacancyService {
 
     List<VacancyDto> findVacanciesByCategory(Integer id);
 
-    List<User> findApplicants(Integer id);
-
     void apply(Integer vacancyId, Integer resumeId);
 
     void createVacancy(CreateVacancyDto createVacancyDto);
@@ -22,4 +20,6 @@ public interface VacancyService {
     void deleteVacancy(Integer id);
 
     List<VacancyDto> findEmployerVacancies(Integer id);
+
+    List<VacancyDto> findAppliedVacanciesByApplicant(Integer applicantId);
 }

@@ -107,12 +107,6 @@ public class UserDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
-    public List<Vacancy> findApplicantsAppliedVacancies(Integer id) {
-        String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))))";
-
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
-    }
-
     public void editUser(CreateUserDto createUserDto, Integer id) {
         String sql = "update USERS set NAME = :name, "
                 + "SURNAME = :surname, "
@@ -147,5 +141,11 @@ public class UserDao {
                 )
         );
 
+    }
+
+    public List<User> findApplicantsByVacancyId(Integer vacancyId) {
+        String sql = "select * from USERS where ID in (select APPLICANT_ID from RESUMES where ID in (select RESUME_ID from RESPONDED_APPLICANTS where VACANCY_ID = ?))";
+
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), vacancyId);
     }
 }

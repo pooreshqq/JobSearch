@@ -27,9 +27,9 @@ public class VacancyController {
         return vacancyService.findVacanciesByCategory(id);
     }
 
-    @GetMapping("{id}/applicants")
-    public List<User> findApplicants(@PathVariable Integer id){
-        return vacancyService.findApplicants(id);
+    @GetMapping("/applicant/{applicantId}")
+    public List<VacancyDto> findAppliedVacanciesByApplicant(@PathVariable Integer applicantId){
+        return vacancyService.findAppliedVacanciesByApplicant(applicantId);
     }
 
     @PostMapping("/{id}/apply")

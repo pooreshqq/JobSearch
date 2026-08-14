@@ -29,8 +29,7 @@ public interface UserService {
 
     List<UserDto> findAllUsers();
 
-
-    List<VacancyDto> findApplicantsAppliedVacancies(Integer id);
-
     void editUser(CreateUserDto createUserDto, Integer id);
+
+    List<UserDto> findApplicantsByVacancyId(Integer vacancyId);
 }
