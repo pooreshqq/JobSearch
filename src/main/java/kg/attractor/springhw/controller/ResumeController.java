@@ -19,18 +19,18 @@ public class ResumeController {
     private final ResumeServiceImpl resumeService;
 
     @GetMapping
-    public List<ResumeDto> getAllResumes(){
-        return resumeService.getAllResumes();
+    public List<ResumeDto> findAllResumes(){
+        return resumeService.findAllResumes();
     }
 
     @GetMapping("/category/{id}")
-    public List<ResumeDto> getAllResumesByCategory(@PathVariable Integer id){
-        return resumeService.getAllResumesByCategory(id);
+    public List<ResumeDto> findAllResumesByCategory(@PathVariable Integer id){
+        return resumeService.findAllResumesByCategory(id);
     }
 
     @GetMapping("/{id}")
-    public ResumeDto getResumeById(@PathVariable Integer id){
-        return resumeService.getResumeById(id);
+    public ResumeDto findResumeById(@PathVariable Integer id){
+        return resumeService.findResumeById(id);
     }
 
     @PostMapping

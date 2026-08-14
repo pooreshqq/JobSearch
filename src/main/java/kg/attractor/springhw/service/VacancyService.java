@@ -21,5 +21,5 @@ public interface VacancyService {
 
     void deleteVacancy(Integer id);
 
-    List<VacancyDto> getEmployerVacancies(Integer id);
+    List<VacancyDto> findEmployerVacancies(Integer id);
 }

@@ -7,9 +7,9 @@ import kg.attractor.springhw.dto.UserDto;
 import java.util.List;
 
 public interface ResumeService{
-    List<ResumeDto> getAllResumes();
+    List<ResumeDto> findAllResumes();
 
-    List<ResumeDto> getAllResumesByCategory(Integer id);
+    List<ResumeDto> findAllResumesByCategory(Integer id);
     
     void createResume(CreateResumeDto createResumeDto);
 
@@ -17,7 +17,7 @@ public interface ResumeService{
 
     void deleteResume(Integer id);
 
-    ResumeDto getResumeById(Integer id);
+    ResumeDto findResumeById(Integer id);
 
-    List<ResumeDto> getApplicantResumes(Integer id);
+    List<ResumeDto> findApplicantResumes(Integer id);
 }

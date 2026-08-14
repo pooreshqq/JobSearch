@@ -44,13 +44,13 @@ public class ResumeDao {
         jdbcTemplate.update(sql, id);
     }
 
-    public Resume getResumeById(Integer id) {
+    public Optional<Resume> findResumeById(Integer id) {
         String sql = "select * from RESUMES where ID = ?";
 
         return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Resume.class), id);
     }
 
-    public List<Resume> getApplicantResumes(Integer id) {
+    public List<Resume> findApplicantResumes(Integer id) {
         String sql = "select * from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))";
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
     }

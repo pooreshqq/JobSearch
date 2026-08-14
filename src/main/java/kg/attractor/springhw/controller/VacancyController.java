@@ -18,17 +18,17 @@ public class VacancyController {
     private final VacancyServiceImpl vacancyService;
 
     @GetMapping()
-    public List<VacancyDto> getActiveVacancies(){
+    public List<VacancyDto> findActiveVacancies(){
         return vacancyService.findActiveVacancies();
     }
 
     @GetMapping("/category/{id}")
-    public List<VacancyDto> getVacanciesByCategory(@PathVariable Integer id){
+    public List<VacancyDto> findVacanciesByCategory(@PathVariable Integer id){
         return vacancyService.findVacanciesByCategory(id);
     }
 
     @GetMapping("{id}/applicants")
-    public List<User> getApplicants(@PathVariable Integer id){
+    public List<User> findApplicants(@PathVariable Integer id){
         return vacancyService.findApplicants(id);
     }
 

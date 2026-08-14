@@ -18,7 +18,7 @@ public class ResumeServiceImpl implements ResumeService {
     private final ResumeDao resumeDao;
 
     @Override
-    public List<ResumeDto> getAllResumes() {
+    public List<ResumeDto> findAllResumes() {
         return resumeDao.findAllResumes()
                 .stream()
                 .map(this::resumeMapper)
@@ -26,20 +26,21 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public ResumeDto getResumeById(Integer id) {
-        return resumeMapper(resumeDao.getResumeById(id));
+    public ResumeDto findResumeById(Integer id) {
+        return resumeMapper(resumeDao.findResumeById(id).orElseThrow(ResumeNotFoundException::new));
     }
 
     @Override
-    public List<ResumeDto> getApplicantResumes(Integer id) {
-        return resumeDao.getApplicantResumes(id)
+    public List<ResumeDto> findApplicantResumes(Integer id) {
+
+        return resumeDao.findApplicantResumes(id)
                 .stream()
                 .map(this::resumeMapper)
                 .toList();
     }
 
     @Override
-    public List<ResumeDto> getAllResumesByCategory(Integer id) {
+    public List<ResumeDto> findAllResumesByCategory(Integer id) {
         return resumeDao.findResumesByCategory(id)
                 .stream()
                 .map(this::resumeMapper)
