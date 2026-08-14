@@ -1,9 +1,15 @@
 package kg.attractor.springhw.service.impl;
 
+    import kg.attractor.springhw.dao.CategoryDao;
 import kg.attractor.springhw.dao.ResumeDao;
+import kg.attractor.springhw.dao.UserDao;
 import kg.attractor.springhw.dao.VacancyDao;
 import kg.attractor.springhw.dto.CreateVacancyDto;
 import kg.attractor.springhw.dto.VacancyDto;
+import kg.attractor.springhw.exception.CategoryNotFoundException;
+import kg.attractor.springhw.exception.ResumeNotFoundException;
+import kg.attractor.springhw.exception.UserNotFoundException;
+import kg.attractor.springhw.exception.VacancyNotFoundException;
 import kg.attractor.springhw.model.User;
 import kg.attractor.springhw.model.Vacancy;
 import kg.attractor.springhw.service.VacancyService;
@@ -16,6 +22,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VacancyServiceImpl implements VacancyService {
     private final VacancyDao vacancyDao;
+    private final UserDao userDao;
+    private final ResumeDao resumeDao;
+    private final CategoryDao categoryDao;
 
     @Override
     public List<VacancyDto> findActiveVacancies() {
@@ -58,6 +67,16 @@ public class VacancyServiceImpl implements VacancyService {
         userDao.findEmployer(employerId).orElseThrow(UserNotFoundException::new);
 
         return vacancyDao.findEmployerVacancies(employerId)
+                .stream()
+                .map(this::vacancyMapper)
+                .toList();
+    }
+
+    @Override
+    public List<VacancyDto> findAppliedVacanciesByApplicant(Integer applicantId) {
+        userDao.findApplicant(applicantId);
+
+        return vacancyDao.findAppliedVacanciesByApplicant(applicantId)
                 .stream()
                 .map(this::vacancyMapper)
                 .toList();
