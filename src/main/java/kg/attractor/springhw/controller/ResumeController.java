@@ -18,6 +18,11 @@ import java.util.List;
 public class ResumeController {
     private final ResumeServiceImpl resumeService;
 
+    @GetMapping("/applicant/{applicantId}")
+    public List<ResumeDto> findApplicantResumes(@PathVariable Integer applicantId){
+        return resumeService.findApplicantResumes(applicantId);
+    }
+
     @GetMapping
     public List<ResumeDto> findAllResumes(){
         return resumeService.findAllResumes();

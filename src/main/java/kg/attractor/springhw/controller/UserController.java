@@ -25,11 +25,6 @@ public class UserController {
     private final ResumeServiceImpl resumeService;
     private final VacancyServiceImpl vacancyService;
 
-    @GetMapping("/{id}/resumes")
-    public List<ResumeDto> findAllApplicantResumes(@PathVariable Integer id){
-        return resumeService.findApplicantResumes(id);
-    }
-
     @GetMapping("/{id}/vacancies")
     public List<VacancyDto> findEmployerVacancies(@PathVariable Integer id){
         return vacancyService.findEmployerVacancies(id);
