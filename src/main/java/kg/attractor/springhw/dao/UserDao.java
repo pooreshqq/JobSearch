@@ -63,16 +63,24 @@ public class UserDao {
         return jdbcTemplate.queryForObject(sql, Integer.class, email);
     }
 
-    public User findApplicant(Integer id) {
+    public Optional<User> findApplicant(Integer id) {
         String sql = "select * from USERS where ID = ? and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
 
-        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
+        return Optional.ofNullable(
+                DataAccessUtils.singleResult(
+                        jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id)
+                )
+        );
     }
 
-    public User findEmployer(Integer id) {
+    public Optional<User> findEmployer(Integer id) {
         String sql = "select * from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer')";
 
-        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(User.class), id);
+        return Optional.ofNullable(
+                DataAccessUtils.singleResult(
+                        jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id)
+                )
+        );
 
     }
 
