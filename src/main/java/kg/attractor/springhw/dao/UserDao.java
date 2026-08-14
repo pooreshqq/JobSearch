@@ -143,4 +143,15 @@ public class UserDao {
                         .addValue("avatar", createUserDto.getAvatar())
                         .addValue("user_type_id", createUserDto.getUserTypeId()));
     }
+
+    public Optional<User> findUserById(Integer id) {
+        String sql = "select * from USERS where ID = ?";
+
+        return Optional.ofNullable(
+                DataAccessUtils.singleResult(
+                        jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id)
+                )
+        );
+
+    }
 }
