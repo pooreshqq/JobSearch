@@ -50,8 +50,11 @@ public class ResumeDao {
     public Optional<Resume> findResumeById(Integer resumeId) {
         String sql = "select * from RESUMES where ID = ?";
 
-        return jdbcTemplate.queryForObject(sql, new BeanPropertyRowMapper<>(Resume.class), id);
+        return Optional.ofNullable(
+                DataAccessUtils.singleResult(
                         jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), resumeId)
+                )
+        );
     }
 
     public List<Resume> findApplicantResumes(Integer applicantId) {
