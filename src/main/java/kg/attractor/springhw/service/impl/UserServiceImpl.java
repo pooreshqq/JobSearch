@@ -1,11 +1,14 @@
 package kg.attractor.springhw.service.impl;
 
 import kg.attractor.springhw.dao.UserDao;
+import kg.attractor.springhw.dao.VacancyDao;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
 import kg.attractor.springhw.dto.VacancyDto;
+import kg.attractor.springhw.exception.UserAlreadyExistsException;
 import kg.attractor.springhw.exception.UserNotFoundException;
+import kg.attractor.springhw.exception.VacancyNotFoundException;
 import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.model.User;
 import kg.attractor.springhw.model.Vacancy;
