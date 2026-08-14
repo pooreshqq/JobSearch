@@ -82,6 +82,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<ResumeDto> findApplicantsResumes(Integer id) {
+        userDao.findApplicant(id).orElseThrow(UserNotFoundException::new);
+
         return userDao.findApplicantResumes(id)
                 .stream()
                 .map(this::resumeMapper)
@@ -90,6 +92,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<VacancyDto> findApplicantsAppliedVacancies(Integer id) {
+        userDao.findApplicant(id).orElseThrow(UserNotFoundException::new);
+
         return userDao.findApplicantsAppliedVacancies(id)
                 .stream()
                 .map(this::vacancyMapper)
@@ -140,6 +144,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void editUser(CreateUserDto createUserDto, Integer id) {
+        userDao.findUserById(id).orElseThrow(UserNotFoundException::new);
+
         userDao.editUser(createUserDto, id);
     }
 }
