@@ -48,6 +48,8 @@ public class VacancyServiceImpl implements VacancyService {
 
     @Override
     public void editVacancy(Integer vacancyId, CreateVacancyDto createVacancyDto) {
+        vacancyDao.findVacancyById(vacancyId).orElseThrow(VacancyNotFoundException::new);
+
         vacancyDao.editVacancy(vacancyId, createVacancyDto);
     }
 
@@ -63,6 +65,7 @@ public class VacancyServiceImpl implements VacancyService {
 
     @Override
     public void deleteVacancy(Integer vacancyId) {
+        vacancyDao.findVacancyById(vacancyId).orElseThrow(VacancyNotFoundException::new);
         vacancyDao.deleteVacancy(vacancyId);
     }
 
