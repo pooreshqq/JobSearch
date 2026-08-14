@@ -1,6 +1,7 @@
 package kg.attractor.springhw.controller;
 
 
+import jakarta.validation.Valid;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
@@ -90,7 +91,7 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
+    public ResponseEntity<Void> register(@Valid @RequestBody CreateUserDto createUserDto){
         userService.register(createUserDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
