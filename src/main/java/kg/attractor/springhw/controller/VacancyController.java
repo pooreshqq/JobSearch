@@ -22,9 +22,9 @@ public class VacancyController {
         return vacancyService.findActiveVacancies();
     }
 
-    @GetMapping("/category/{id}")
-    public List<VacancyDto> findVacanciesByCategory(@PathVariable Integer id){
-        return vacancyService.findVacanciesByCategory(id);
+    @GetMapping("/category/{categoryId}")
+    public List<VacancyDto> findVacanciesByCategory(@PathVariable Integer categoryId){
+        return vacancyService.findVacanciesByCategory(categoryId);
     }
 
     @GetMapping("/applicant/{applicantId}")
@@ -32,9 +32,9 @@ public class VacancyController {
         return vacancyService.findAppliedVacanciesByApplicant(applicantId);
     }
 
-    @PostMapping("/{id}/apply")
-    public ResponseEntity<Void> apply(@PathVariable Integer id, @RequestBody Integer resumeId){
-        vacancyService.apply(id, resumeId);
+    @PostMapping("/{vacancyId}/apply")
+    public ResponseEntity<Void> apply(@PathVariable Integer vacancyId, @RequestBody Integer resumeId){
+        vacancyService.apply(vacancyId, resumeId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
@@ -46,16 +46,16 @@ public class VacancyController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("{id}")
-    public ResponseEntity<Void> editVacancy(@PathVariable Integer id, @RequestBody CreateVacancyDto createVacancyDto){
-        vacancyService.editVacancy(id, createVacancyDto);
+    @PutMapping("{vacancyId}")
+    public ResponseEntity<Void> editVacancy(@PathVariable Integer vacancyId, @RequestBody CreateVacancyDto createVacancyDto){
+        vacancyService.editVacancy(vacancyId, createVacancyDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<Void> deleteVacancy(@PathVariable Integer id){
-        vacancyService.deleteVacancy(id);
+    @DeleteMapping("{vacancyId}")
+    public ResponseEntity<Void> deleteVacancy(@PathVariable Integer vacancyId){
+        vacancyService.deleteVacancy(vacancyId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

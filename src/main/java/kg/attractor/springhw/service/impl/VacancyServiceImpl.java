@@ -25,8 +25,10 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public List<VacancyDto> findVacanciesByCategory(Integer id) {
-        return vacancyDao.findVacanciesByCategory(id).stream()
+    public List<VacancyDto> findVacanciesByCategory(Integer categoryId) {
+        categoryDao.findCategoryById(categoryId).orElseThrow(CategoryNotFoundException::new);
+
+        return vacancyDao.findVacanciesByCategory(categoryId).stream()
                 .map(this::vacancyMapper)
                 .toList();
     }
@@ -45,21 +47,23 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public void editVacancy(Integer id, CreateVacancyDto createVacancyDto) {
-        vacancyDao.editVacancy(id, createVacancyDto);
+    public void editVacancy(Integer vacancyId, CreateVacancyDto createVacancyDto) {
+        vacancyDao.editVacancy(vacancyId, createVacancyDto);
     }
 
     @Override
-    public List<VacancyDto> findEmployerVacancies(Integer id) {
-        return vacancyDao.findEmployerVacancies(id)
+    public List<VacancyDto> findEmployerVacancies(Integer employerId) {
+        userDao.findEmployer(employerId).orElseThrow(UserNotFoundException::new);
+
+        return vacancyDao.findEmployerVacancies(employerId)
                 .stream()
                 .map(this::vacancyMapper)
                 .toList();
     }
 
     @Override
-    public void deleteVacancy(Integer id) {
-        vacancyDao.deleteVacancy(id);
+    public void deleteVacancy(Integer vacancyId) {
+        vacancyDao.deleteVacancy(vacancyId);
     }
 
     private VacancyDto vacancyMapper(Vacancy vacancy){

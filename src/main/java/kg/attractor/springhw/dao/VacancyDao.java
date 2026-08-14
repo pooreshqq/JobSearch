@@ -33,10 +33,10 @@ public class VacancyDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class));
     }
 
-    public List<Vacancy> findVacanciesByCategory(Integer id){
+    public List<Vacancy> findVacanciesByCategory(Integer categoryId){
         String sql = "select * from VACANCIES where CATEGORY_ID = ?";
 
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), categoryId);
     }
 
     public void apply(Integer vacancyId, Integer resumeId) {
@@ -51,21 +51,21 @@ public class VacancyDao {
         jdbcTemplate.update(sql, createVacancyDto.getName(), createVacancyDto.getDescription(), createVacancyDto.getCategoryId(), createVacancyDto.getSalary(), createVacancyDto.getExpFrom(), createVacancyDto.getExpTo(), createVacancyDto.isActive(), createVacancyDto.getAuthorId(), createVacancyDto.getCreatedDate(), createVacancyDto.getUpdateTime());
     }
 
-    public void editVacancy(Integer id, CreateVacancyDto createVacancyDto) {
+    public void editVacancy(Integer vacancyId, CreateVacancyDto createVacancyDto) {
         String sql = "update VACANCIES set NAME = ?, DESCRIPTION = ?, CATEGORY_ID = ?, SALARY = ?, EXP_FROM = ?, EXP_TO = ?, IS_ACTIVE = ?, AUTHOR_ID = ?, CREATED_DATE = ?, UPDATE_TIME = ? where ID = ?";
 
-        jdbcTemplate.update(sql, createVacancyDto.getName(), createVacancyDto.getDescription(), createVacancyDto.getCategoryId(), createVacancyDto.getSalary(), createVacancyDto.getExpFrom(), createVacancyDto.getExpTo(), createVacancyDto.isActive(), createVacancyDto.getAuthorId(), createVacancyDto.getCreatedDate(), createVacancyDto.getUpdateTime(), id);
+        jdbcTemplate.update(sql, createVacancyDto.getName(), createVacancyDto.getDescription(), createVacancyDto.getCategoryId(), createVacancyDto.getSalary(), createVacancyDto.getExpFrom(), createVacancyDto.getExpTo(), createVacancyDto.isActive(), createVacancyDto.getAuthorId(), createVacancyDto.getCreatedDate(), createVacancyDto.getUpdateTime(), vacancyId);
     }
 
-    public void deleteVacancy(Integer id) {
+    public void deleteVacancy(Integer vacancyId) {
         String sql = "delete from VACANCIES where ID = ?";
-        jdbcTemplate.update(sql, id);
+        jdbcTemplate.update(sql, vacancyId);
     }
 
-    public List<Vacancy> findEmployerVacancies(Integer id) {
+    public List<Vacancy> findEmployerVacancies(Integer employerId) {
         String sql = "select * from VACANCIES where AUTHOR_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Employer'))";
 
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), id);
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), employerId);
     }
 
     public List<Vacancy> findAppliedVacanciesByApplicant(Integer applicantId) {

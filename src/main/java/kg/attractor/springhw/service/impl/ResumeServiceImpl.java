@@ -26,22 +26,22 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public ResumeDto findResumeById(Integer id) {
-        return resumeMapper(resumeDao.findResumeById(id).orElseThrow(ResumeNotFoundException::new));
+    public ResumeDto findResumeById(Integer resumeId) {
+        return resumeMapper(resumeDao.findResumeById(resumeId).orElseThrow(ResumeNotFoundException::new));
     }
 
     @Override
-    public List<ResumeDto> findApplicantResumes(Integer id) {
+    public List<ResumeDto> findApplicantResumes(Integer applicantId) {
 
-        return resumeDao.findApplicantResumes(id)
+        return resumeDao.findApplicantResumes(applicantId)
                 .stream()
                 .map(this::resumeMapper)
                 .toList();
     }
 
     @Override
-    public List<ResumeDto> findAllResumesByCategory(Integer id) {
-        return resumeDao.findResumesByCategory(id)
+    public List<ResumeDto> findAllResumesByCategory(Integer categoryId) {
+        return resumeDao.findResumesByCategory(categoryId)
                 .stream()
                 .map(this::resumeMapper)
                 .toList();
@@ -53,13 +53,15 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public void editResume(Integer id, CreateResumeDto createResumeDto) {
-        resumeDao.editResume(id, createResumeDto);
+    public void editResume(Integer resumeId, CreateResumeDto createResumeDto) {
+        resumeDao.editResume(resumeId, createResumeDto);
     }
 
     @Override
-    public void deleteResume(Integer id) {
-        resumeDao.deleteResume(id);
+    public void deleteResume(Integer resumeId) {
+        resumeDao.findResumeById(resumeId).orElseThrow(ResumeNotFoundException::new);
+
+        resumeDao.deleteResume(resumeId);
     }
 
     private ResumeDto resumeMapper(Resume resume){

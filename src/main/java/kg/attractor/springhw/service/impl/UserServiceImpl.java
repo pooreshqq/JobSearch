@@ -43,8 +43,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto findApplicant(Integer id) {
-        return userMapper(userDao.findApplicant(id).orElseThrow(UserNotFoundException::new));
+    public UserDto findApplicant(Integer applicantId) {
+        return userMapper(userDao.findApplicant(applicantId).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
@@ -134,9 +134,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void editUser(CreateUserDto createUserDto, Integer id) {
-        userDao.findUserById(id).orElseThrow(UserNotFoundException::new);
+    public void editUser(CreateUserDto createUserDto, Integer userId) {
+        userDao.findUserById(userId).orElseThrow(UserNotFoundException::new);
 
-        userDao.editUser(createUserDto, id);
+        userDao.editUser(createUserDto, userId);
     }
 }

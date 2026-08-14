@@ -25,9 +25,9 @@ public class UserController {
     private final ResumeServiceImpl resumeService;
     private final VacancyServiceImpl vacancyService;
 
-    @GetMapping("/{id}/vacancies")
-    public List<VacancyDto> findEmployerVacancies(@PathVariable Integer id){
-        return vacancyService.findEmployerVacancies(id);
+    @GetMapping("/{employerId}/vacancies")
+    public List<VacancyDto> findEmployerVacancies(@PathVariable Integer employerId){
+        return vacancyService.findEmployerVacancies(employerId);
     }
 
     @GetMapping("/search_by_name")
@@ -55,14 +55,14 @@ public class UserController {
         return userService.findApplicantsByVacancyId(vacancyId);
     }
 
-    @GetMapping("/applicants/{id}")
-    public UserDto findApplicant(@PathVariable Integer id){
-        return userService.findApplicant(id);
+    @GetMapping("/applicants/{applicantId}")
+    public UserDto findApplicant(@PathVariable Integer applicantId){
+        return userService.findApplicant(applicantId);
     }
 
-    @GetMapping("/employers/{id}")
-    public UserDto findEmployer(@PathVariable Integer id){
-        return userService.findEmployer(id);
+    @GetMapping("/employers/{employerId}")
+    public UserDto findEmployer(@PathVariable Integer employerId){
+        return userService.findEmployer(employerId);
     }
 
     @GetMapping("/applicants")
@@ -87,9 +87,9 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer id){
-        userService.editUser(createUserDto, id);
+    @PutMapping("/{userId}")
+    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer userId){
+        userService.editUser(createUserDto, userId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

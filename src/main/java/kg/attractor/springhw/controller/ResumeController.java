@@ -28,14 +28,14 @@ public class ResumeController {
         return resumeService.findAllResumes();
     }
 
-    @GetMapping("/category/{id}")
-    public List<ResumeDto> findAllResumesByCategory(@PathVariable Integer id){
-        return resumeService.findAllResumesByCategory(id);
+    @GetMapping("/category/{categoryId}")
+    public List<ResumeDto> findAllResumesByCategory(@PathVariable Integer categoryId){
+        return resumeService.findAllResumesByCategory(categoryId);
     }
 
-    @GetMapping("/{id}")
-    public ResumeDto findResumeById(@PathVariable Integer id){
-        return resumeService.findResumeById(id);
+    @GetMapping("/{resumeId}")
+    public ResumeDto findResumeById(@PathVariable Integer resumeId){
+        return resumeService.findResumeById(resumeId);
     }
 
     @PostMapping
@@ -45,16 +45,16 @@ public class ResumeController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Void> editResume(@PathVariable Integer id, @RequestBody CreateResumeDto createResumeDto){
-        resumeService.editResume(id, createResumeDto);
+    @PutMapping("/{resumeId}")
+    public ResponseEntity<Void> editResume(@PathVariable Integer resumeId, @RequestBody CreateResumeDto createResumeDto){
+        resumeService.editResume(resumeId, createResumeDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteResume(@PathVariable Integer id){
-        resumeService.deleteResume(id);
+    @DeleteMapping("/{resumeId}")
+    public ResponseEntity<Void> deleteResume(@PathVariable Integer resumeId){
+        resumeService.deleteResume(resumeId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

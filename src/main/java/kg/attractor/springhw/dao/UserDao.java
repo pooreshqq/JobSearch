@@ -63,12 +63,12 @@ public class UserDao {
         return jdbcTemplate.queryForObject(sql, Integer.class, email);
     }
 
-    public Optional<User> findApplicant(Integer id) {
+    public Optional<User> findApplicant(Integer applicantId) {
         String sql = "select * from USERS where ID = ? and USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant')";
 
         return Optional.ofNullable(
                 DataAccessUtils.singleResult(
-                        jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), id)
+                        jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class), applicantId)
                 )
         );
     }
@@ -107,7 +107,7 @@ public class UserDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
-    public void editUser(CreateUserDto createUserDto, Integer id) {
+    public void editUser(CreateUserDto createUserDto, Integer userId) {
         String sql = "update USERS set NAME = :name, "
                 + "SURNAME = :surname, "
                 + "AGE = :age, "
@@ -121,7 +121,7 @@ public class UserDao {
         namedParameterJdbcTemplate.update(
                 sql,
                 new MapSqlParameterSource()
-                        .addValue("id", id)
+                        .addValue("id", userId)
                         .addValue("name", createUserDto.getName())
                         .addValue("surname", createUserDto.getSurname())
                         .addValue("age", createUserDto.getAge())

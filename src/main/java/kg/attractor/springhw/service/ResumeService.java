@@ -9,15 +9,15 @@ import java.util.List;
 public interface ResumeService{
     List<ResumeDto> findAllResumes();
 
-    List<ResumeDto> findAllResumesByCategory(Integer id);
+    List<ResumeDto> findAllResumesByCategory(Integer categoryId);
     
     void createResume(CreateResumeDto createResumeDto);
 
-    void editResume(Integer id, CreateResumeDto createResumeDto);
+    void editResume(Integer resumeId, CreateResumeDto createResumeDto);
 
-    void deleteResume(Integer id);
+    void deleteResume(Integer resumeId);
 
-    ResumeDto findResumeById(Integer id);
+    ResumeDto findResumeById(Integer resumeId);
 
-    List<ResumeDto> findApplicantResumes(Integer id);
+    List<ResumeDto> findApplicantResumes(Integer applicantId);
 }
