@@ -16,7 +16,7 @@ public class GlobalControllerAdvice {
 
     @ExceptionHandler(UserNotFoundException.class)
     private ErrorResponse noSuchUserHandler(UserNotFoundException e){
-        return ErrorResponse.builder(e, HttpStatus.NO_CONTENT, e.getMessage()).build();
+        return ErrorResponse.builder(e, HttpStatus.NOT_FOUND, e.getMessage()).build();
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
