@@ -1,10 +1,14 @@
 package kg.attractor.springhw.service.impl;
 
+import kg.attractor.springhw.dao.CategoryDao;
 import kg.attractor.springhw.dao.ResumeDao;
 import kg.attractor.springhw.dao.UserDao;
 import kg.attractor.springhw.dto.CreateResumeDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.exception.CategoryNotFoundException;
+import kg.attractor.springhw.exception.ResumeNotFoundException;
+import kg.attractor.springhw.model.Category;
 import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.service.ResumeService;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ResumeServiceImpl implements ResumeService {
     private final ResumeDao resumeDao;
+    private final CategoryDao categoryDao;
 
     @Override
     public List<ResumeDto> findAllResumes() {
@@ -41,6 +46,8 @@ public class ResumeServiceImpl implements ResumeService {
 
     @Override
     public List<ResumeDto> findAllResumesByCategory(Integer categoryId) {
+        categoryDao.findCategoryById(categoryId).orElseThrow(CategoryNotFoundException::new);
+
         return resumeDao.findResumesByCategory(categoryId)
                 .stream()
                 .map(this::resumeMapper)
@@ -54,6 +61,8 @@ public class ResumeServiceImpl implements ResumeService {
 
     @Override
     public void editResume(Integer resumeId, CreateResumeDto createResumeDto) {
+        resumeDao.findResumeById(resumeId);
+
         resumeDao.editResume(resumeId, createResumeDto);
     }
 
