@@ -29,7 +29,6 @@ public interface UserService {
 
     List<UserDto> findAllUsers();
 
-    List<ResumeDto> findApplicantsResumes(Integer id);
 
     List<VacancyDto> findApplicantsAppliedVacancies(Integer id);
 

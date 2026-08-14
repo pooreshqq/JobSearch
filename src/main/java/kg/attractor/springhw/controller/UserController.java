@@ -55,11 +55,6 @@ public class UserController {
         return userService.isUserExists(email);
     }
 
-    @GetMapping("/applicants/{id}/resumes")
-    public List<ResumeDto> findApplicantsResumes(@PathVariable Integer id){
-        return userService.findApplicantsResumes(id);
-    }
-
     @GetMapping("/applicants/{id}/applied_vacancies")
     public List<VacancyDto> findApplicantsAppliedVacancies(@PathVariable Integer id){
         return userService.findApplicantsAppliedVacancies(id);

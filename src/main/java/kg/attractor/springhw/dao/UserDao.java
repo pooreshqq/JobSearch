@@ -107,12 +107,6 @@ public class UserDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(User.class));
     }
 
-    public List<Resume> findApplicantResumes(Integer id) {
-        String sql = "select * from RESUMES where APPLICANT_ID in (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))";
-
-        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Resume.class), id);
-    }
-
     public List<Vacancy> findApplicantsAppliedVacancies(Integer id) {
         String sql = "select * from VACANCIES where ID in (select VACANCY_ID from RESPONDED_APPLICANTS where RESUME_ID in (select ID from RESUMES where APPLICANT_ID = (select ID from USERS where ID = ? and  USER_TYPE_ID = (select ID from USER_TYPES where TYPE = 'Applicant'))))";
 

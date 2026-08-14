@@ -81,16 +81,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<ResumeDto> findApplicantsResumes(Integer id) {
-        userDao.findApplicant(id).orElseThrow(UserNotFoundException::new);
-
-        return userDao.findApplicantResumes(id)
-                .stream()
-                .map(this::resumeMapper)
-                .toList();
-    }
-
-    @Override
     public List<VacancyDto> findApplicantsAppliedVacancies(Integer id) {
         userDao.findApplicant(id).orElseThrow(UserNotFoundException::new);
 
