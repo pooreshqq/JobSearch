@@ -21,12 +21,6 @@ public class ResumeDao {
         return jdbcTemplate.query(sql, new ResumeMapper(), id);
     }
 
-    public List<Resume> findResumesByUser(Integer id){
-        String sql = "select * from RESUMES where APPLICANT_ID = ?";
-
-        return jdbcTemplate.query(sql, new ResumeMapper(), id);
-    }
-
     public List<Resume> findAllResumes() {
         String sql = "select * from RESUMES";
 
