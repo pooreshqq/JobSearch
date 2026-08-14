@@ -63,7 +63,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> findAllApplicants() {
-        return userDao.getAllApplicants()
+        return userDao.findAllApplicants()
                 .stream()
                 .map(this::userMapper)
                 .toList();
@@ -71,7 +71,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> findAllEmployers() {
-        return userDao.getAllEmployers()
+        return userDao.findAllEmployers()
                 .stream()
                 .map(this::userMapper)
                 .toList();
