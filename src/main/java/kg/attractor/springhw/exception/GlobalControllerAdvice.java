@@ -23,4 +23,24 @@ public class GlobalControllerAdvice {
     private ResponseEntity<ErrorResponseBody> validationHandler(MethodArgumentNotValidException e){
         return new ResponseEntity<>(errorService.makeResponse(e.getBindingResult()), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    private ErrorResponse noSuchCategoryHandler(CategoryNotFoundException e){
+        return ErrorResponse.builder(e, HttpStatus.NO_CONTENT, e.getMessage()).build();
+    }
+
+    @ExceptionHandler(ResumeNotFoundException.class)
+    private ErrorResponse noSuchResumeHandler(ResumeNotFoundException e){
+        return ErrorResponse.builder(e, HttpStatus.NO_CONTENT, e.getMessage()).build();
+    }
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    private ErrorResponse userAlreadyExistsHandler(UserAlreadyExistsException e){
+        return ErrorResponse.builder(e, HttpStatus.CONFLICT, e.getMessage()).build();
+    }
+
+    @ExceptionHandler(VacancyNotFoundException.class)
+    private ErrorResponse noSuchVacancyHandler(VacancyNotFoundException e){
+        return ErrorResponse.builder(e, HttpStatus.NO_CONTENT, e.getMessage()).build();
+    }
 }
