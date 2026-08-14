@@ -26,8 +26,6 @@ databaseChangeLog:
               - column:
                   name: age
                   type: int
-                  constraints:
-                    nullable: false
               - column:
                   name: email
                   type: varchar(255)

@@ -9,7 +9,7 @@ import kg.attractor.springhw.model.Resume;
 import java.util.List;
 
 public interface UserService {
-    UserDto findApplicant(Integer id);
+    UserDto findApplicant(Integer applicantId);
 
     UserDto findUserByName(String name);
 
@@ -19,7 +19,7 @@ public interface UserService {
 
     Boolean isUserExists(String email);
 
-    UserDto findEmployer(Integer id);
+    UserDto findEmployer(Integer employerId);
 
     void register(CreateUserDto createUserDto);
 
@@ -29,9 +29,7 @@ public interface UserService {
 
     List<UserDto> findAllUsers();
 
-    List<ResumeDto> findApplicantsResumes(Integer id);
-
-    List<VacancyDto> findApplicantsAppliedVacancies(Integer id);
-
     void editUser(CreateUserDto createUserDto, Integer id);
+
+    List<UserDto> findApplicantsByVacancyId(Integer vacancyId);
 }

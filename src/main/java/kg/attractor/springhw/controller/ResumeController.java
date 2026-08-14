@@ -18,19 +18,24 @@ import java.util.List;
 public class ResumeController {
     private final ResumeServiceImpl resumeService;
 
+    @GetMapping("/applicant/{applicantId}")
+    public List<ResumeDto> findApplicantResumes(@PathVariable Integer applicantId){
+        return resumeService.findApplicantResumes(applicantId);
+    }
+
     @GetMapping
-    public List<ResumeDto> getAllResumes(){
-        return resumeService.getAllResumes();
+    public List<ResumeDto> findAllResumes(){
+        return resumeService.findAllResumes();
     }
 
-    @GetMapping("/category/{id}")
-    public List<ResumeDto> getAllResumesByCategory(@PathVariable Integer id){
-        return resumeService.getAllResumesByCategory(id);
+    @GetMapping("/category/{categoryId}")
+    public List<ResumeDto> findAllResumesByCategory(@PathVariable Integer categoryId){
+        return resumeService.findAllResumesByCategory(categoryId);
     }
 
-    @GetMapping("/{id}")
-    public ResumeDto getResumeById(@PathVariable Integer id){
-        return resumeService.getResumeById(id);
+    @GetMapping("/{resumeId}")
+    public ResumeDto findResumeById(@PathVariable Integer resumeId){
+        return resumeService.findResumeById(resumeId);
     }
 
     @PostMapping
@@ -40,16 +45,16 @@ public class ResumeController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Void> editResume(@PathVariable Integer id, @RequestBody CreateResumeDto createResumeDto){
-        resumeService.editResume(id, createResumeDto);
+    @PutMapping("/{resumeId}")
+    public ResponseEntity<Void> editResume(@PathVariable Integer resumeId, @RequestBody CreateResumeDto createResumeDto){
+        resumeService.editResume(resumeId, createResumeDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteResume(@PathVariable Integer id){
-        resumeService.deleteResume(id);
+    @DeleteMapping("/{resumeId}")
+    public ResponseEntity<Void> deleteResume(@PathVariable Integer resumeId){
+        resumeService.deleteResume(resumeId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

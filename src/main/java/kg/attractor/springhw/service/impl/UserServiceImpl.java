@@ -1,11 +1,14 @@
 package kg.attractor.springhw.service.impl;
 
 import kg.attractor.springhw.dao.UserDao;
+import kg.attractor.springhw.dao.VacancyDao;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
 import kg.attractor.springhw.dto.VacancyDto;
+import kg.attractor.springhw.exception.UserAlreadyExistsException;
 import kg.attractor.springhw.exception.UserNotFoundException;
+import kg.attractor.springhw.exception.VacancyNotFoundException;
 import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.model.User;
 import kg.attractor.springhw.model.Vacancy;
@@ -19,6 +22,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserDao userDao;
+    private final VacancyDao vacancyDao;
 
     @Override
     public UserDto findUserByName(String name){
@@ -36,29 +40,33 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Boolean isUserExists(String email){
-        Integer count = userDao.isUserExists(email);
-        return count > 0;
+    public Boolean isUserExists(String email) {
+        return userDao.isUserExists(email);
     }
 
     @Override
-    public UserDto findApplicant(Integer id) {
-        return userMapper(userDao.findApplicant(id));
+    public UserDto findApplicant(Integer applicantId) {
+        return userMapper(userDao.findApplicant(applicantId).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public UserDto findEmployer(Integer id) {
-        return userMapper(userDao.findEmployer(id));
+        return userMapper(userDao.findEmployer(id).orElseThrow(UserNotFoundException::new));
     }
 
     @Override
     public void register(CreateUserDto createUserDto) {
-        userDao.register(createUserDto);
+        if(!userDao.isUserExists(createUserDto.getEmail())){
+            userDao.register(createUserDto);
+        } else{
+            throw new UserAlreadyExistsException();
+        }
+
     }
 
     @Override
     public List<UserDto> findAllApplicants() {
-        return userDao.getAllApplicants()
+        return userDao.findAllApplicants()
                 .stream()
                 .map(this::userMapper)
                 .toList();
@@ -66,7 +74,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> findAllEmployers() {
-        return userDao.getAllEmployers()
+        return userDao.findAllEmployers()
                 .stream()
                 .map(this::userMapper)
                 .toList();
@@ -81,18 +89,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<ResumeDto> findApplicantsResumes(Integer id) {
-        return userDao.findApplicantResumes(id)
-                .stream()
-                .map(this::resumeMapper)
-                .toList();
-    }
+    public List<UserDto> findApplicantsByVacancyId(Integer vacancyId) {
+        vacancyDao.findVacancyById(vacancyId).orElseThrow(VacancyNotFoundException::new);
 
-    @Override
-    public List<VacancyDto> findApplicantsAppliedVacancies(Integer id) {
-        return userDao.findApplicantsAppliedVacancies(id)
+        return userDao.findApplicantsByVacancyId(vacancyId)
                 .stream()
-                .map(this::vacancyMapper)
+                .map(this::userMapper)
                 .toList();
     }
 
@@ -139,7 +141,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void editUser(CreateUserDto createUserDto, Integer id) {
-        userDao.editUser(createUserDto, id);
+    public void editUser(CreateUserDto createUserDto, Integer userId) {
+        userDao.findUserById(userId).orElseThrow(UserNotFoundException::new);
+
+        userDao.editUser(createUserDto, userId);
     }
 }

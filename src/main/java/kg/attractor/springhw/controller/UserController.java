@@ -1,6 +1,7 @@
 package kg.attractor.springhw.controller;
 
 
+import jakarta.validation.Valid;
 import kg.attractor.springhw.dto.CreateUserDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
@@ -24,14 +25,9 @@ public class UserController {
     private final ResumeServiceImpl resumeService;
     private final VacancyServiceImpl vacancyService;
 
-    @GetMapping("/{id}/resumes")
-    public List<ResumeDto> getAllApplicantResumes(@PathVariable Integer id){
-        return resumeService.getApplicantResumes(id);
-    }
-
-    @GetMapping("/{id}/vacancies")
-    public List<VacancyDto> getEmployerVacancies(@PathVariable Integer id){
-        return vacancyService.getEmployerVacancies(id);
+    @GetMapping("/{employerId}/vacancies")
+    public List<VacancyDto> findEmployerVacancies(@PathVariable Integer employerId){
+        return vacancyService.findEmployerVacancies(employerId);
     }
 
     @GetMapping("/search_by_name")
@@ -54,24 +50,19 @@ public class UserController {
         return userService.isUserExists(email);
     }
 
-    @GetMapping("/applicants/{id}/resumes")
-    public List<ResumeDto> findApplicantsResumes(@PathVariable Integer id){
-        return userService.findApplicantsResumes(id);
+    @GetMapping("/vacancy/{vacancyId}")
+    public List<UserDto> findApplicantsByVacancyId(@PathVariable Integer vacancyId){
+        return userService.findApplicantsByVacancyId(vacancyId);
     }
 
-    @GetMapping("/applicants/{id}/applied_vacancies")
-    public List<VacancyDto> findApplicantsAppliedVacancies(@PathVariable Integer id){
-        return userService.findApplicantsAppliedVacancies(id);
+    @GetMapping("/applicants/{applicantId}")
+    public UserDto findApplicant(@PathVariable Integer applicantId){
+        return userService.findApplicant(applicantId);
     }
 
-    @GetMapping("/applicants/{id}")
-    public UserDto findApplicant(@PathVariable Integer id){
-        return userService.findApplicant(id);
-    }
-
-    @GetMapping("/employers/{id}")
-    public UserDto findEmployer(@PathVariable Integer id){
-        return userService.findEmployer(id);
+    @GetMapping("/employers/{employerId}")
+    public UserDto findEmployer(@PathVariable Integer employerId){
+        return userService.findEmployer(employerId);
     }
 
     @GetMapping("/applicants")
@@ -90,15 +81,15 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody CreateUserDto createUserDto){
+    public ResponseEntity<Void> register(@Valid @RequestBody CreateUserDto createUserDto){
         userService.register(createUserDto);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer id){
-        userService.editUser(createUserDto, id);
+    @PutMapping("/{userId}")
+    public ResponseEntity<Void> editUser(@RequestBody CreateUserDto createUserDto, @PathVariable Integer userId){
+        userService.editUser(createUserDto, userId);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

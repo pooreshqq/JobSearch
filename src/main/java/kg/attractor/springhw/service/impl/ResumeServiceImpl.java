@@ -1,10 +1,14 @@
 package kg.attractor.springhw.service.impl;
 
+import kg.attractor.springhw.dao.CategoryDao;
 import kg.attractor.springhw.dao.ResumeDao;
 import kg.attractor.springhw.dao.UserDao;
 import kg.attractor.springhw.dto.CreateResumeDto;
 import kg.attractor.springhw.dto.ResumeDto;
 import kg.attractor.springhw.dto.UserDto;
+import kg.attractor.springhw.exception.CategoryNotFoundException;
+import kg.attractor.springhw.exception.ResumeNotFoundException;
+import kg.attractor.springhw.model.Category;
 import kg.attractor.springhw.model.Resume;
 import kg.attractor.springhw.service.ResumeService;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +20,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ResumeServiceImpl implements ResumeService {
     private final ResumeDao resumeDao;
+    private final CategoryDao categoryDao;
 
     @Override
-    public List<ResumeDto> getAllResumes() {
+    public List<ResumeDto> findAllResumes() {
         return resumeDao.findAllResumes()
                 .stream()
                 .map(this::resumeMapper)
@@ -26,21 +31,24 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public ResumeDto getResumeById(Integer id) {
-        return resumeMapper(resumeDao.getResumeById(id));
+    public ResumeDto findResumeById(Integer resumeId) {
+        return resumeMapper(resumeDao.findResumeById(resumeId).orElseThrow(ResumeNotFoundException::new));
     }
 
     @Override
-    public List<ResumeDto> getApplicantResumes(Integer id) {
-        return resumeDao.getApplicantResumes(id)
+    public List<ResumeDto> findApplicantResumes(Integer applicantId) {
+
+        return resumeDao.findApplicantResumes(applicantId)
                 .stream()
                 .map(this::resumeMapper)
                 .toList();
     }
 
     @Override
-    public List<ResumeDto> getAllResumesByCategory(Integer id) {
-        return resumeDao.findResumesByCategory(id)
+    public List<ResumeDto> findAllResumesByCategory(Integer categoryId) {
+        categoryDao.findCategoryById(categoryId).orElseThrow(CategoryNotFoundException::new);
+
+        return resumeDao.findResumesByCategory(categoryId)
                 .stream()
                 .map(this::resumeMapper)
                 .toList();
@@ -52,13 +60,17 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public void editResume(Integer id, CreateResumeDto createResumeDto) {
-        resumeDao.editResume(id, createResumeDto);
+    public void editResume(Integer resumeId, CreateResumeDto createResumeDto) {
+        resumeDao.findResumeById(resumeId);
+
+        resumeDao.editResume(resumeId, createResumeDto);
     }
 
     @Override
-    public void deleteResume(Integer id) {
-        resumeDao.deleteResume(id);
+    public void deleteResume(Integer resumeId) {
+        resumeDao.findResumeById(resumeId).orElseThrow(ResumeNotFoundException::new);
+
+        resumeDao.deleteResume(resumeId);
     }
 
     private ResumeDto resumeMapper(Resume resume){
