@@ -54,7 +54,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void register(CreateUserDto createUserDto) {
-        userDao.register(createUserDto);
+        if(!userDao.isUserExists(createUserDto.getEmail())){
+            userDao.register(createUserDto);
+        } else{
+            throw new UserAlreadyExistsException();
+        }
+
     }
 
     @Override
